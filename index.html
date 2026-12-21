@@ -119,6 +119,14 @@ p.pieni{font:italic 700 13px var(--disp)!important;font-stretch:condensed;text-t
 .kisa{position:relative;overflow:hidden;isolation:isolate;text-align:left;background:rgba(255,255,255,.05);border-left:4px solid var(--or);border-radius:3px 3px 12px 3px;padding:8px 12px;margin:8px 0}
 .kisa p{margin:0}.kisa .prof{position:absolute;right:0;bottom:0;width:45%;height:100%;z-index:-1;fill:rgba(232,104,42,.3)}.kisa .prof .lip{fill:#fff}
 .copy{font-size:11.5px!important;color:#7f9086!important;margin:8px 0 2px!important}
+.lookrivi{margin:-4px 0 10px;text-align:center}
+#lookPv{position:static;inset:auto;touch-action:auto;display:block;width:100%;max-width:320px;height:150px;margin:0 auto 4px;background:radial-gradient(ellipse at 50% 85%,rgba(255,255,255,.09),transparent 70%)}
+.vrivi{display:flex;align-items:center;gap:8px;margin:6px 0;text-align:left}
+.vrivi>span{flex:0 0 118px;font:italic 800 13px var(--disp);font-stretch:condensed;letter-spacing:.06em;text-transform:uppercase;color:var(--hi)}
+.nypyt{display:flex;flex-wrap:wrap;gap:5px}
+.nyppy{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.2);padding:0;cursor:pointer}
+.nyppy.valittu{border-color:#fff;box-shadow:0 0 0 2px var(--or)}
+@media (max-width:440px){.vrivi{flex-direction:column;align-items:flex-start;gap:3px}.vrivi>span{flex:none}.nyppy{width:24px;height:24px}}
 .rpnap{color:var(--kel)!important;border-bottom-color:var(--or)!important;font-weight:700!important}
 .pikku{background:none;border:none;border-bottom:1px solid rgba(255,255,255,.3);color:#cfdad1;border-radius:0;padding:5px 4px;font:inherit;font-size:13px}
 .kortti button.main{position:relative;z-index:0;margin-top:6px;font:italic 800 20px var(--disp);font-stretch:condensed;text-transform:uppercase;letter-spacing:.05em;padding:12px 30px 12px 34px;border:none;background:none;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
@@ -162,7 +170,7 @@ fi:{title:'Vuorenvaltias',tab_friends:'Kaverikisa',fr_intro:'Ajakaa vuorotellen 
  champion:'🏆 Olet Open-mestari!',champ_pos:'Mestaruussarjan {0} sija',series_over:'Sarja päättyi: {0}',promoted:'Nousit luokkaan {0}!',
  new_season:'Uusi kausi',start_class:'Aloita {0}-sarja',retry_class:'Aja {0}-sarja uudelleen',final_of:'{0}-sarjan lopputulos',
  need_title:' – mestaruuteen puuttui {0} pistettä',need_top3:' – kolmen parhaan joukkoon olisi tarvittu {0} pistettä lisää',pts:'p',you:'Sinä',
- attempt_line:'Yritys {0}/3 · {1} · {2}',watch_best:'Paras tähän asti: {0} · {1}',watch_mine:'Oma paras uusintana · {0}',skip:'Ohita ⏭',your_turn:'Sinun vuorosi!',rp_watch:'▶ Katso paras ajosi',rp_title:'Paras ajosi · {0} · {1}',rp_back:'Takaisin',next_wx:'Seuraavaksi: {0}',wx_line:'{0} {1} · pito {2} %',
+ attempt_line:'Yritys {0}/3 · {1} · {2}',watch_best:'Paras tähän asti: {0} · {1}',watch_mine:'Oma paras uusintana · {0}',skip:'Ohita ⏭',your_turn:'Sinun vuorosi!',rp_watch:'▶ Katso paras ajosi',rp_title:'Paras ajosi · {0} · {1}',rp_back:'Takaisin',data_note:'Ennätykset, uusinnat, kisasarja ja asetukset tallentuvat vain tämän laitteen selaimeen. Jos tyhjennät selaimen välimuistin tai sivustotiedot, pelitiedot katoavat.',look_btn:'Muokkaa kuljettajaa ja pyörää ›',look_title:'Kuljettaja ja pyörä',look_hel:'Kypärä',look_hs:'Kypärän raita',look_jer:'Ajopaita',look_pan:'Ajohousut',look_boo:'Saappaat',look_bk:'Pyörä',look_bk2:'Pyörän sivukilvet',look_auto:'Luokan oma väri',look_reset:'Palauta oletusvärit',look_done:'Valmis',look_cols:'valkoinen|harmaa|musta|punainen|oranssi|keltainen|limenvihreä|vihreä|turkoosi|sininen|tummansininen|violetti|pinkki|ruskea',next_wx:'Seuraavaksi: {0}',wx_line:'{0} {1} · pito {2} %',
  m_flip:'Keulit ympäri!',m_nose:'Etupyörä edellä alas',m_hard:'Liian kova alastulo',m_side:'Kaaduit kyljellesi',m_rear:'Takapyörä lähti alta',
  m_out:'Ajoit ulos radalta',m_top:'Huipulla! 🏁',m_back:'Valuit alas',m_stop:'Pysähdyit',m_abort:'Keskeytit yrityksen',
  hud_att:'Yritys {0}/3 · 3.: {1}',hud_grade:'Jyrkkyys {0} %',g_air:'ILMASSA',g_wheelie:'KEULII!',g_slip:'LIPSUU!',
@@ -189,7 +197,7 @@ en:{title:'Vuorenvaltias',tab_friends:'Friends',fr_intro:'Take turns on the same
  champion:'🏆 You are the Open champion!',champ_pos:'{0} in the title championship',series_over:'Championship over: {0}',promoted:'Promoted to {0}!',
  new_season:'New season',start_class:'Start {0} championship',retry_class:'Retry {0} championship',final_of:'{0} championship final standings',
  need_title:' – {0} points short of the title',need_top3:' – you needed {0} more points for the top three',pts:'pts',you:'You',
- attempt_line:'Attempt {0}/3 · {1} · {2}',watch_best:'Best so far: {0} · {1}',watch_mine:'Your best, replayed · {0}',skip:'Skip ⏭',your_turn:'Your turn!',rp_watch:'▶ Watch your best run',rp_title:'Your best run · {0} · {1}',rp_back:'Back',next_wx:'Next up: {0}',wx_line:'{0} {1} · grip {2} %',
+ attempt_line:'Attempt {0}/3 · {1} · {2}',watch_best:'Best so far: {0} · {1}',watch_mine:'Your best, replayed · {0}',skip:'Skip ⏭',your_turn:'Your turn!',rp_watch:'▶ Watch your best run',rp_title:'Your best run · {0} · {1}',rp_back:'Back',data_note:'Records, replays, the championship and your settings are stored only in this device’s browser. Clearing the browser cache or site data deletes them.',look_btn:'Customise rider and bike ›',look_title:'Rider and bike',look_hel:'Helmet',look_hs:'Helmet stripe',look_jer:'Jersey',look_pan:'Riding pants',look_boo:'Boots',look_bk:'Bike',look_bk2:'Bike side panels',look_auto:'Class colour',look_reset:'Reset to default colours',look_done:'Done',look_cols:'white|grey|black|red|orange|yellow|lime|green|turquoise|blue|navy|purple|pink|brown',next_wx:'Next up: {0}',wx_line:'{0} {1} · grip {2} %',
  m_flip:'Looped out!',m_nose:'Landed nose first',m_hard:'Landing too hard',m_side:'Fell over sideways',m_rear:'Rear wheel washed out',
  m_out:'Off the course',m_top:'Top of the hill! 🏁',m_back:'Rolled back down',m_stop:'Stalled',m_abort:'Attempt abandoned',
  hud_att:'Attempt {0}/3 · 3rd: {1}',hud_grade:'Gradient {0} %',g_air:'AIRBORNE',g_wheelie:'WHEELIE!',g_slip:'SLIPPING!',
@@ -216,7 +224,7 @@ de:{title:'Vuorenvaltias',tab_friends:'Mit Freunden',fr_intro:'Fahrt abwechselnd
  champion:'🏆 Du bist Open-Meister!',champ_pos:'Platz {0} in der Meisterklasse',series_over:'Meisterschaft beendet: {0}',promoted:'Aufstieg in die {0}!',
  new_season:'Neue Saison',start_class:'{0}-Meisterschaft starten',retry_class:'{0}-Meisterschaft wiederholen',final_of:'Endstand der {0}-Meisterschaft',
  need_title:' – zum Titel fehlten {0} Punkte',need_top3:' – für die Top drei fehlten {0} Punkte',pts:'Pkt.',you:'Du',
- attempt_line:'Versuch {0}/3 · {1} · {2}',watch_best:'Bisher bester: {0} · {1}',watch_mine:'Dein Bestwert als Wiederholung · {0}',skip:'Überspringen ⏭',your_turn:'Du bist dran!',rp_watch:'▶ Deine beste Fahrt ansehen',rp_title:'Deine beste Fahrt · {0} · {1}',rp_back:'Zurück',next_wx:'Als Nächstes: {0}',wx_line:'{0} {1} · Grip {2} %',
+ attempt_line:'Versuch {0}/3 · {1} · {2}',watch_best:'Bisher bester: {0} · {1}',watch_mine:'Dein Bestwert als Wiederholung · {0}',skip:'Überspringen ⏭',your_turn:'Du bist dran!',rp_watch:'▶ Deine beste Fahrt ansehen',rp_title:'Deine beste Fahrt · {0} · {1}',rp_back:'Zurück',data_note:'Bestwerte, Wiederholungen, Meisterschaft und Einstellungen werden nur im Browser dieses Geräts gespeichert. Wenn du den Browser-Cache oder die Websitedaten löschst, gehen sie verloren.',look_btn:'Fahrer und Motorrad gestalten ›',look_title:'Fahrer und Motorrad',look_hel:'Helm',look_hs:'Helmstreifen',look_jer:'Trikot',look_pan:'Hose',look_boo:'Stiefel',look_bk:'Motorrad',look_bk2:'Seitenverkleidung',look_auto:'Farbe der Klasse',look_reset:'Standardfarben wiederherstellen',look_done:'Fertig',look_cols:'Weiß|Grau|Schwarz|Rot|Orange|Gelb|Hellgrün|Grün|Türkis|Blau|Marineblau|Lila|Pink|Braun',next_wx:'Als Nächstes: {0}',wx_line:'{0} {1} · Grip {2} %',
  m_flip:'Überschlag!',m_nose:'Mit dem Vorderrad gelandet',m_hard:'Zu harte Landung',m_side:'Seitlich umgekippt',m_rear:'Hinterrad weggerutscht',
  m_out:'Von der Strecke abgekommen',m_top:'Ganz oben! 🏁',m_back:'Zurückgerollt',m_stop:'Stehen geblieben',m_abort:'Versuch abgebrochen',
  hud_att:'Versuch {0}/3 · 3.: {1}',hud_grade:'Steigung {0} %',g_air:'IN DER LUFT',g_wheelie:'WHEELIE!',g_slip:'RUTSCHT!',
@@ -260,7 +268,7 @@ let WXK='kuiva',WX=WEATHERS.kuiva;
 function setWx(k){WXK=WEATHERS[k]?k:'kuiva';WX=WEATHERS[WXK];}
 function wxText(k){const w=WEATHERS[k];return tr('wx_line',w.ic,tr('wx_'+k),Math.round(w.grip*100));}
 
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 let Wd=0,Ht=0,DPR=1;
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);Wd=innerWidth;Ht=innerHeight;cv.width=Math.round(Wd*DPR);cv.height=Math.round(Ht*DPR);}
 addEventListener('resize',resize);resize();
@@ -855,8 +863,32 @@ function ik(P,Q,l1,l2,dir){const da=Q[0]-P[0],db=Q[1]-P[1],d=Math.max(1e-4,Math.
   return [P[0]+ua*x+pa*h,P[1]+ub*x+pb*h,(P[2]+Q[2])/2];}
 /* pyörä ja kuljettaja omissa koordinaateissa: a eteen takapyörän akselilta, b ylös maasta, c sivulle.
    near: kummalla puolella (c:n etumerkki) on katsojaa lähempänä oleva kylki. */
+/* ================= kuljettajan ja pyörän ulkoasu =================
+   Pelaaja valitsee kypärän, kypärän raidan, ajopaidan, housujen, saappaiden ja pyörän värit.
+   'auto' pyörässä tarkoittaa luokan omaa väritystä. Kilpailijat (SKIN) käyttävät omia värejään. */
+const LOOK_DEF={hel:'#f4f4f4',hs:'#e8682a',jer:'#e8682a',pan:'#2a3550',boo:'#f4f4f4',bk:'auto',bk2:'auto'};
+const LOOK_PAL=['#f4f4f4','#8a9096','#1e1f22','#d9312b','#e8682a','#f2c230','#8bc34a','#2f9e44','#1fb5c9','#2a6fe8','#2a3550','#8a3ad0','#e84a8a','#7a4a2a'];
+const LOOK_PARTS=['hel','hs','jer','pan','boo','bk','bk2'];
+let LOOK={...LOOK_DEF};try{const o=JSON.parse(lsGet('mkUlkoasu'));if(o)for(const k of LOOK_PARTS)if(typeof o[k]==='string'&&(o[k]==='auto'||/^#[0-9a-f]{6}$/i.test(o[k])))LOOK[k]=o[k];}catch(e){}
+function saveLook(){lsSet('mkUlkoasu',JSON.stringify(LOOK));}
+function drawLookPv(){const c=document.getElementById('lookPv');if(!c)return;
+  const w=c.clientWidth||300,h=150,d=Math.min(2,devicePixelRatio||1);c.width=Math.round(w*d);c.height=Math.round(h*d);
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  const k=Math.min((w-30)/(L+RW*2+.4),(h-28)/1.75),ox=(w-L*k)/2,oy=h-20;
+  g.strokeStyle='#a98a62';g.lineWidth=3;g.beginPath();g.moveTo(ox-RW*k-30,oy);g.lineTo(ox+(L+RW)*k+30,oy);g.stroke();
+  const oc=ctx,os=SKIN;ctx=g;SKIN=null;g.lineCap='round';g.lineJoin='round';
+  try{bikeShape((a,b)=>[ox+a*k,oy-b*k],.6,0,1.6,1);}finally{ctx=oc;SKIN=os;}}
+function lookHTML(){const cn=tr('look_cols').split('|');let h='<canvas id="lookPv"></canvas>';
+  for(const p of LOOK_PARTS){h+='<div class="vrivi"><span>'+tr('look_'+p)+'</span><div class="nypyt" role="group" aria-label="'+tr('look_'+p)+'">';
+    if(p==='bk'||p==='bk2'){const a=p==='bk2'&&LOOK.bk!=='auto'?LOOK.bk:BK.col,b=p==='bk'?BK.col:LOOK.bk!=='auto'?shadeC(LOOK.bk,.78):BK.col2;h+='<button class="nyppy'+(LOOK[p]==='auto'?' valittu':'')+'" data-p="'+p+'" data-c="auto" title="'+tr('look_auto')+'" aria-label="'+tr('look_auto')+'" aria-pressed="'+(LOOK[p]==='auto')+'" style="background:linear-gradient(135deg,'+a+' 50%,'+b+' 50%)"></button>';}
+    LOOK_PAL.forEach((c,i)=>{h+='<button class="nyppy'+(LOOK[p]===c?' valittu':'')+'" data-p="'+p+'" data-c="'+c+'" title="'+cn[i]+'" aria-label="'+cn[i]+'" aria-pressed="'+(LOOK[p]===c)+'" style="background:'+c+'"></button>';});
+    h+='</div></div>';}
+  return h+'<p><button class="pikku" id="lookReset">'+tr('look_reset')+'</button></p>';}
 function bikeShape(map,fb,lr,lw,near=1){
-  const q=L-1.9,n=near,C1=SKIN?SKIN.col:BK.col,C2=SKIN?SKIN.col2:BK.col2,JC=SKIN?SKIN.j:'#e8682a';
+  const q=L-1.9,n=near,lk=SKIN?null:LOOK,
+    C1=SKIN?SKIN.col:lk.bk!=='auto'?lk.bk:BK.col,
+    C2=SKIN?SKIN.col2:lk.bk2!=='auto'?lk.bk2:lk.bk!=='auto'?shadeC(lk.bk,.78):BK.col2,
+    JC=SKIN?SKIN.j:lk.jer,HS=SKIN?SKIN.j:lk.hs,HC=SKIN?'#f4f4f4':lk.hel;
   const o0=map(0,0,0),pxm=Math.max(Math.hypot(map(1,0,0)[0]-o0[0],map(1,0,0)[1]-o0[1]),Math.hypot(map(0,1,0)[0]-o0[0],map(0,1,0)[1]-o0[1]));
   const P=(a,b,c)=>map(a,b,c||0);
   const Ln=(pts,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();pts.forEach((p0,i)=>{const p=P(p0[0],p0[1],p0[2]);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.stroke();};
@@ -880,11 +912,11 @@ function bikeShape(map,fb,lr,lw,near=1){
   const head=[sh[0]+.07,sh[1]+.21,lr*.45];
   const legs=[-1,1].map(sd=>{const H0=[hip[0],hip[1],hip[2]+.12*sd],F=[1.0+q,.52,.16*sd],K=ik(H0,F,.47,.47,1);return {sd,H0,F,K};});
   const arms=[-1,1].map(sd=>{const S0=[sh[0],sh[1],sh[2]+.18*sd],Hd=[1.53+q,1.17,.3*sd+lr*.05],E=ik(S0,Hd,.31,.31,-1);E[2]+=.06*sd;return {sd,S0,Hd,E};});
-  const pants='#2a3550',boot='#e9e9e9',bootD='#333';
+  const pants=SKIN?'#2a3550':lk.pan,boot=SKIN?'#f4f4f4':lk.boo,bootD=boot==='#1e1f22'?'#555':'#333';
   const drawLeg=(g,far)=>{const k=far?.72:1,shin=[(g.K[0]+g.F[0])/2,(g.K[1]+g.F[1])/2,(g.K[2]+g.F[2])/2];
     Ln([g.H0,g.K],shadeC(pants,k),Math.max(lw*1.6,.16*pxm));
     Ln([g.K,shin],shadeC(pants,k),Math.max(lw*1.3,.13*pxm));
-    Ln([shin,g.F,[g.F[0]+.12,g.F[1]-.01,g.F[2]]],far?'#b5b5b5':boot,Math.max(lw*1.3,.12*pxm));
+    Ln([shin,g.F,[g.F[0]+.12,g.F[1]-.01,g.F[2]]],far?shadeC(boot,.75):boot,Math.max(lw*1.3,.12*pxm));
     Ln([[g.F[0]-.04,g.F[1]-.04,g.F[2]],[g.F[0]+.14,g.F[1]-.04,g.F[2]]],bootD,Math.max(1,.04*pxm));
     Dot(g.K,.075,shadeC('#d9d9d9',k));};
   const drawArm=(g,far)=>{const k=far?.72:1;Ln([g.S0,g.E,g.Hd],far?shadeC(JC,.72):JC,Math.max(lw*1.1,.1*pxm));Dot(g.Hd,.05,far?'#222':'#2c2c2c');};
@@ -925,11 +957,11 @@ function bikeShape(map,fb,lr,lw,near=1){
   Ln([[hip[0]+.02,hip[1]+.12,hip[2]],[sh[0]-.03,sh[1]-.08,sh[2]]],shadeC(JC,.8),Math.max(1,.07*pxm));
   drawLeg(nl,false);
   // kypärä: kupu, lippa, lasit, leukasuoja
-  const hr=.15;Dot(head,hr,'#f4f4f4');
-  const hp=P(head[0],head[1],head[2]);ctx.fillStyle=JC;ctx.beginPath();ctx.arc(hp[0],hp[1],hr*pxm,Math.PI*.95,Math.PI*1.55);ctx.fill();
-  Pg([[head[0]+.02,head[1]+.11,head[2]],[head[0]+.26,head[1]+.1,head[2]],[head[0]+.06,head[1]+.03,head[2]]],JC);
+  const hr=.15;Dot(head,hr,HC);
+  const hp=P(head[0],head[1],head[2]);ctx.fillStyle=HS;ctx.beginPath();ctx.arc(hp[0],hp[1],hr*pxm,Math.PI*.95,Math.PI*1.55);ctx.fill();
+  Pg([[head[0]+.02,head[1]+.11,head[2]],[head[0]+.26,head[1]+.1,head[2]],[head[0]+.06,head[1]+.03,head[2]]],HS);
   Ln([[head[0]+.07,head[1]+.02,head[2]+.04*n],[head[0]+.15,head[1]+.03,head[2]+.04*n]],'#ffcf3a',Math.max(1,.07*pxm));
-  Ln([[head[0]+.06,head[1]-.09,head[2]],[head[0]+.17,head[1]-.06,head[2]]],'#d0d0d0',Math.max(1,.07*pxm));
+  Ln([[head[0]+.06,head[1]-.09,head[2]],[head[0]+.17,head[1]-.06,head[2]]],shadeC(HC,.85),Math.max(1,.07*pxm));
   drawArm(na,false);
 }
 function drawBike(){
@@ -1248,7 +1280,7 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
   ovB2.style.display=(m==='end'||m==='sarjaYritys'||m==='kisaTulos'||m==='sarjaTulos'||m==='kaveriVuoro'||m==='kaveriYritys'||m==='kaveriTulos')?'':'none';
   ovB2.textContent=m==='end'?tr('change_track'):tr('menu');
   if(m==='menu'){ovT.textContent=tr('title');
-    let h=langHTML()+'<div class="tabit"><button class="tab'+(menuTab==='sarja'?' valittu':'')+'" data-tab="sarja">'+tr('tab_series')+'</button><button class="tab'+(menuTab==='kaveri'?' valittu':'')+'" data-tab="kaveri">'+tr('tab_friends')+'</button><button class="tab'+(menuTab==='harjoitus'?' valittu':'')+'" data-tab="harjoitus">'+tr('tab_practice')+'</button></div>';
+    let h=langHTML()+'<div class="tabit"><button class="tab'+(menuTab==='sarja'?' valittu':'')+'" data-tab="sarja">'+tr('tab_series')+'</button><button class="tab'+(menuTab==='kaveri'?' valittu':'')+'" data-tab="kaveri">'+tr('tab_friends')+'</button><button class="tab'+(menuTab==='harjoitus'?' valittu':'')+'" data-tab="harjoitus">'+tr('tab_practice')+'</button></div><p class="lookrivi"><button class="pikku rpnap" id="muokkaa">'+tr('look_btn')+'</button></p>';
     if(menuTab==='kaveri'){
       ovB.textContent=tr('fr_start');
       h+='<p style="font-size:14px">'+tr('fr_intro')+'</p><div class="pelaajat">';
@@ -1273,7 +1305,7 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
       for(const k of ['vaihtuva',...WX_KEYS])h+='<button class="saa'+(k===wxChoice?' valittu':'')+'" data-w="'+k+'">'+(k==='vaihtuva'?'🎲':WEATHERS[k].ic)+'<small>'+tr('wx_'+k)+'</small></button>';
       h+='</div><p style="font-size:13px;margin-top:0">'+tr('next_wx',wxText(nextWX))+'</p>';
     }
-    h+=tr('help')+'<p class="copy">© 2026 Heikki Heinonen · GPL-3.0</p>';
+    h+=tr('help')+'<p class="copy">'+tr('data_note')+'</p><p class="copy">© 2026 Heikki Heinonen · GPL-3.0</p>';
     ovP.innerHTML=h;
     ovP.querySelectorAll('.musanap').forEach(el=>el.addEventListener('click',()=>{audioInit();setMusic(!MUS.on);unlockAudio();}));
     ovP.querySelectorAll('.kieli[data-l]').forEach(el=>el.addEventListener('click',()=>{LANG=el.dataset.l;lsSet('mkKieli',LANG);applyLang();showOv('menu');}));
@@ -1295,6 +1327,11 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
     ovB.textContent=FR.done?tr('fr_results'):tr('fr_ride',FR.players[FR.idx].n);}
   else if(m==='kaveriTulos'){const rows=frRows();ovT.textContent=tr('fr_winner',rows[0].n);ovB.textContent=tr('fr_again');
     ovP.innerHTML='<p>'+frLine()+'</p>'+frTable(rows);}
+  else if(m==='ulkoasu'){ovT.textContent=tr('look_title');ovB.textContent=tr('look_done');ovP.innerHTML=lookHTML();
+    ovP.querySelectorAll('.nyppy').forEach(el=>el.addEventListener('click',()=>{const p=el.dataset.p;LOOK[p]=el.dataset.c;saveLook();if(p==='bk'){const y=ovP.scrollTop;showOv('ulkoasu');ovP.scrollTop=y;return;}
+      ovP.querySelectorAll('.nyppy[data-p="'+p+'"]').forEach(q=>{const on=q===el;q.classList.toggle('valittu',on);q.setAttribute('aria-pressed',on);});drawLookPv();}));
+    document.getElementById('lookReset').addEventListener('click',()=>{LOOK={...LOOK_DEF};saveLook();showOv('ulkoasu');});
+    requestAnimationFrame(drawLookPv);}
   else if(m==='end'){const r=lastResult;ovT.textContent=tr(endMsg);ovB.textContent=tr('new_attempt');
     ovP.innerHTML='<div class="iso">'+fmtM(r.tulos)+'</div>'+(r.valmis?'<p>'+tr('time_x',fmtT(r.aika))+'</p>':'<p>'+tr('left_to_top',fmtM(LEN-r.tulos))+'</p>')+(r.uusi?'<p><b>'+tr('new_record')+'</b></p>':'<p>'+tr('best_x',fmtM(paras)+(parasAika?' · '+fmtT(parasAika):''))+'</p>')
       +'<p style="font-size:13px">'+trackName(T)+' · '+BK.nimi+' · '+WX.ic+' · '+tr('attempts_n',yritykset)+'</p><p style="font-size:13px">'+tr('next_wx',wxText(nextWX))+'</p>'
@@ -1313,6 +1350,7 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
     ovB.textContent=up?(last?tr('new_season'):tr('start_class',CLASSES[SER.ci+1].nimi)):tr('retry_class',CLASSES[SER.ci].nimi);
     let note='';if(!up)note=last?tr('need_title',st[0].p-st[pos-1].p+1):tr('need_top3',st[2].p-st[pos-1].p+1);
     ovP.innerHTML=ladderHTML()+'<p>'+tr('final_of',CLASSES[SER.ci].nimi)+note+'</p>'+tableHTML(st,{pts:1});}
+  const mk=document.getElementById('muokkaa');if(mk)mk.addEventListener('click',()=>showOv('ulkoasu'));
   const rk=document.getElementById('rpKatso');if(rk)rk.addEventListener('click',()=>startReplay(m));
 }
 function startRun(){ov.classList.add('piilo');ptr.clear();leftP=rightP=null;
@@ -1327,6 +1365,7 @@ function startSeriesRun(){mode='sarja';const c=CLASSES[SER.ci],t=TRACKS.find(q=>
   if(BK!==c)setBike(c);if(T!==t)setTrack(t);startRun();}
 function rollPracticeWx(){nextWX=wxChoice==='vaihtuva'?pickW(WX_NEXT[WXK]||WX_START,Math.random):wxChoice;}
 function ovAction(){
+  if(ovMode==='ulkoasu'){showOv('menu');return;}
   if(ovMode==='menu'){
     if(menuTab==='harjoitus'){mode='harjoitus';startRun();return;}
     if(menuTab==='kaveri'){frStart();return;}

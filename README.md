@@ -17,6 +17,7 @@ Ride a motorcycle straight up a steep slope as far as you can. The game follows 
 - **Kahdeksan rataa**, jotka perustuvat oikeiden kisojen mittoihin ja muotoihin. Nimet ovat keksittyjä.
 - **Kolme luokkaa:** 125cc, 500cc ja Open, kullakin omat tehot, painot, akselivälit ja moottoriäänet.
 - **Kisasarja:** nouse luokasta toiseen pääsemällä sarjan kolmen parhaan joukkoon. Ennen omaa vuoroasi näet siihen asti parhaan suorituksen.
+- **Oma kuljettaja:** kypärän, ajovaatteiden, saappaiden ja pyörän värit voi valita itse.
 - **Uusinnat:** jokaisen radan ja luokan paras ajo tallentuu laitteelle, ja sen voi katsoa uudelleen milloin tahansa.
 - **Kaverikisa:** 2–6 pelaajaa ajaa vuorotellen samalla laitteella.
 - **Vaihtuva sää:** aurinko, pöly, kostea maa, sade ja sumu vaikuttavat pitoon.
@@ -37,7 +38,9 @@ Liian taakse nojatessa pyörä keulii ympäri, liian eteen nojatessa takapyörä
 
 ## Käyttö
 
-Avaa `index.html` selaimessa. Asennuksia ei tarvita. Musiikki ladataan samasta kansiosta tiedostosta `musiikki.mp3`; ilman sitä peli toimii, mutta hiljaisemmin.
+Avaa `index.html` selaimessa. Asennuksia ei tarvita.
+
+Pelitiedot (ennätykset, uusinnat, kisasarja ja asetukset) tallentuvat vain laitteen selaimeen. Selaimen välimuistin tai sivustotietojen tyhjentäminen poistaa ne. Musiikki ladataan samasta kansiosta tiedostosta `musiikki.mp3`; ilman sitä peli toimii, mutta hiljaisemmin.
 
 GitHub Pagesiin: lisää `index.html` ja `musiikki.mp3` repon juureen ja valitse **Settings → Pages → Deploy from a branch → main / (root)**.
 
@@ -50,12 +53,15 @@ GitHub Pagesiin: lisää `index.html` ja `musiikki.mp3` repon juureen ja valitse
 - Eight tracks modelled on the dimensions and shapes of real hill climb venues (fictional names).
 - Three classes: 125cc, 500cc and Open, each with its own power, weight, wheelbase and engine sound.
 - Championship mode: finish in the top three to move up a class. Before your turn you watch the best run so far.
+- Your own rider: pick the colours of the helmet, riding gear, boots and bike.
 - Replays: your best run on each track and class is saved on the device and can be watched at any time.
 - Friends mode: 2–6 players take turns on one device.
 - Changing weather: sun, dust, damp ground, rain and fog affect grip.
 - Finnish, English and German.
 - Original theme music in the menus and while riding. Music and sound effects can each be muted separately. The track is called *Vuorenvaltias*. Heikki Heinonen composed it on guitar, and it was arranged with Suno.
 - Lightweight: no libraries or images. Graphics are drawn and sound effects generated in the browser; the only extra file is the music.
+
+**Saved data:** records, replays, the championship and settings are stored only in the device's browser. Clearing the browser cache or site data deletes them.
 
 **Controls:** left thumb up = throttle, down = brake. Right thumb drag down = shift weight back (the rider starts fully forward), sideways = steer. Keyboard: W/Space throttle, S brake, ↓ lean back, N neutral, ← → steer.
 
