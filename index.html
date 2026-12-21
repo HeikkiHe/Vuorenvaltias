@@ -119,6 +119,7 @@ p.pieni{font:italic 700 13px var(--disp)!important;font-stretch:condensed;text-t
 .kisa{position:relative;overflow:hidden;isolation:isolate;text-align:left;background:rgba(255,255,255,.05);border-left:4px solid var(--or);border-radius:3px 3px 12px 3px;padding:8px 12px;margin:8px 0}
 .kisa p{margin:0}.kisa .prof{position:absolute;right:0;bottom:0;width:45%;height:100%;z-index:-1;fill:rgba(232,104,42,.3)}.kisa .prof .lip{fill:#fff}
 .copy{font-size:11.5px!important;color:#7f9086!important;margin:8px 0 2px!important}
+.rpnap{color:var(--kel)!important;border-bottom-color:var(--or)!important;font-weight:700!important}
 .pikku{background:none;border:none;border-bottom:1px solid rgba(255,255,255,.3);color:#cfdad1;border-radius:0;padding:5px 4px;font:inherit;font-size:13px}
 .kortti button.main{position:relative;z-index:0;margin-top:6px;font:italic 800 20px var(--disp);font-stretch:condensed;text-transform:uppercase;letter-spacing:.05em;padding:12px 30px 12px 34px;border:none;background:none;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .kortti button.main::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(-16deg);border-radius:4px;background:linear-gradient(180deg,var(--or2),var(--or) 55%,#cf561c);box-shadow:0 4px 0 var(--or3),0 10px 18px rgba(0,0,0,.35)}
@@ -161,7 +162,7 @@ fi:{title:'Vuorenvaltias',tab_friends:'Kaverikisa',fr_intro:'Ajakaa vuorotellen 
  champion:'🏆 Olet Open-mestari!',champ_pos:'Mestaruussarjan {0} sija',series_over:'Sarja päättyi: {0}',promoted:'Nousit luokkaan {0}!',
  new_season:'Uusi kausi',start_class:'Aloita {0}-sarja',retry_class:'Aja {0}-sarja uudelleen',final_of:'{0}-sarjan lopputulos',
  need_title:' – mestaruuteen puuttui {0} pistettä',need_top3:' – kolmen parhaan joukkoon olisi tarvittu {0} pistettä lisää',pts:'p',you:'Sinä',
- attempt_line:'Yritys {0}/3 · {1} · {2}',watch_best:'Paras tähän asti: {0} · {1}',watch_mine:'Oma paras uusintana · {0}',skip:'Ohita ⏭',your_turn:'Sinun vuorosi!',next_wx:'Seuraavaksi: {0}',wx_line:'{0} {1} · pito {2} %',
+ attempt_line:'Yritys {0}/3 · {1} · {2}',watch_best:'Paras tähän asti: {0} · {1}',watch_mine:'Oma paras uusintana · {0}',skip:'Ohita ⏭',your_turn:'Sinun vuorosi!',rp_watch:'▶ Katso paras ajosi',rp_title:'Paras ajosi · {0} · {1}',rp_back:'Takaisin',next_wx:'Seuraavaksi: {0}',wx_line:'{0} {1} · pito {2} %',
  m_flip:'Keulit ympäri!',m_nose:'Etupyörä edellä alas',m_hard:'Liian kova alastulo',m_side:'Kaaduit kyljellesi',m_rear:'Takapyörä lähti alta',
  m_out:'Ajoit ulos radalta',m_top:'Huipulla! 🏁',m_back:'Valuit alas',m_stop:'Pysähdyit',m_abort:'Keskeytit yrityksen',
  hud_att:'Yritys {0}/3 · 3.: {1}',hud_grade:'Jyrkkyys {0} %',g_air:'ILMASSA',g_wheelie:'KEULII!',g_slip:'LIPSUU!',
@@ -188,7 +189,7 @@ en:{title:'Vuorenvaltias',tab_friends:'Friends',fr_intro:'Take turns on the same
  champion:'🏆 You are the Open champion!',champ_pos:'{0} in the title championship',series_over:'Championship over: {0}',promoted:'Promoted to {0}!',
  new_season:'New season',start_class:'Start {0} championship',retry_class:'Retry {0} championship',final_of:'{0} championship final standings',
  need_title:' – {0} points short of the title',need_top3:' – you needed {0} more points for the top three',pts:'pts',you:'You',
- attempt_line:'Attempt {0}/3 · {1} · {2}',watch_best:'Best so far: {0} · {1}',watch_mine:'Your best, replayed · {0}',skip:'Skip ⏭',your_turn:'Your turn!',next_wx:'Next up: {0}',wx_line:'{0} {1} · grip {2} %',
+ attempt_line:'Attempt {0}/3 · {1} · {2}',watch_best:'Best so far: {0} · {1}',watch_mine:'Your best, replayed · {0}',skip:'Skip ⏭',your_turn:'Your turn!',rp_watch:'▶ Watch your best run',rp_title:'Your best run · {0} · {1}',rp_back:'Back',next_wx:'Next up: {0}',wx_line:'{0} {1} · grip {2} %',
  m_flip:'Looped out!',m_nose:'Landed nose first',m_hard:'Landing too hard',m_side:'Fell over sideways',m_rear:'Rear wheel washed out',
  m_out:'Off the course',m_top:'Top of the hill! 🏁',m_back:'Rolled back down',m_stop:'Stalled',m_abort:'Attempt abandoned',
  hud_att:'Attempt {0}/3 · 3rd: {1}',hud_grade:'Gradient {0} %',g_air:'AIRBORNE',g_wheelie:'WHEELIE!',g_slip:'SLIPPING!',
@@ -215,7 +216,7 @@ de:{title:'Vuorenvaltias',tab_friends:'Mit Freunden',fr_intro:'Fahrt abwechselnd
  champion:'🏆 Du bist Open-Meister!',champ_pos:'Platz {0} in der Meisterklasse',series_over:'Meisterschaft beendet: {0}',promoted:'Aufstieg in die {0}!',
  new_season:'Neue Saison',start_class:'{0}-Meisterschaft starten',retry_class:'{0}-Meisterschaft wiederholen',final_of:'Endstand der {0}-Meisterschaft',
  need_title:' – zum Titel fehlten {0} Punkte',need_top3:' – für die Top drei fehlten {0} Punkte',pts:'Pkt.',you:'Du',
- attempt_line:'Versuch {0}/3 · {1} · {2}',watch_best:'Bisher bester: {0} · {1}',watch_mine:'Dein Bestwert als Wiederholung · {0}',skip:'Überspringen ⏭',your_turn:'Du bist dran!',next_wx:'Als Nächstes: {0}',wx_line:'{0} {1} · Grip {2} %',
+ attempt_line:'Versuch {0}/3 · {1} · {2}',watch_best:'Bisher bester: {0} · {1}',watch_mine:'Dein Bestwert als Wiederholung · {0}',skip:'Überspringen ⏭',your_turn:'Du bist dran!',rp_watch:'▶ Deine beste Fahrt ansehen',rp_title:'Deine beste Fahrt · {0} · {1}',rp_back:'Zurück',next_wx:'Als Nächstes: {0}',wx_line:'{0} {1} · Grip {2} %',
  m_flip:'Überschlag!',m_nose:'Mit dem Vorderrad gelandet',m_hard:'Zu harte Landung',m_side:'Seitlich umgekippt',m_rear:'Hinterrad weggerutscht',
  m_out:'Von der Strecke abgekommen',m_top:'Ganz oben! 🏁',m_back:'Zurückgerollt',m_stop:'Stehen geblieben',m_abort:'Versuch abgebrochen',
  hud_att:'Versuch {0}/3 · 3.: {1}',hud_grade:'Steigung {0} %',g_air:'IN DER LUFT',g_wheelie:'WHEELIE!',g_slip:'RUTSCHT!',
@@ -619,8 +620,9 @@ function endRun(msg,crashed){if(state==='watch'){watchCrash(msg,crashed);return;
   if(crashed)dust(B.x,B.y,(B.air?B.z:B.hr)+.5,WX.dust,30,5);
   const valmis=maxS>=FINISH,tulos=valmis?LEN:Math.min(LEN,Math.max(0,arcOf(maxS)));let uusi=false;
   if(tulos>paras+1e-6||(valmis&&(!parasAika||aika<parasAika))){uusi=true;paras=Math.max(paras,tulos);if(valmis)parasAika=parasAika?Math.min(parasAika,aika):aika;lsSet('mkParas_'+T.id+'_'+BK.id,String(paras));if(parasAika)lsSet('mkAika_'+T.id+'_'+BK.id,String(parasAika));}
-  lastResult={tulos,uusi,aika,valmis};
-  if(mode==='sarja'&&SER&&SER.phase==='race'){const res={d:tulos,t:valmis?aika:null};recordFrame(0);
+  lastResult={tulos,uusi,aika,valmis};recordFrame(0);
+  if(uusi&&tulos>0)rpSave({d:tulos,t:valmis?aika:null},msg,crashed);
+  if(mode==='sarja'&&SER&&SER.phase==='race'){const res={d:tulos,t:valmis?aika:null};
     if(cmpRes(res,bestOf(SER.cur.me))<0)BESTREC[recKey()]={frames:REC.slice(),msg,crashed};recordAttempt(res);}
   else if(mode==='kaveri'&&FR&&!FR.done){FR.last={pi:FR.idx,res:{d:tulos,t:valmis?aika:null}};frRecord(FR.last.res);}else rollPracticeWx();
   if(valmis)sfx.finish();if(uusi&&tulos>0)sfx.record();
@@ -1140,7 +1142,7 @@ function startSeriesTurn(){
   mode='sarja';const c=CLASSES[SER.ci],t=TRACKS.find(q=>q.id===SER.cur.track);if(BK!==c)setBike(c);if(T!==t)setTrack(t);
   setWx(curWx());ov.classList.add('piilo');ptr.clear();leftP=rightP=null;unlockAudio();
   reset();setupFlag();
-  Object.assign(W,{on:true,name:bs.who,res:bs.best,mine:bs.mine,t:0,fi:0,phase:'climb',fT:0,thr:1});
+  Object.assign(W,{on:true,view:null,name:bs.who,res:bs.best,mine:bs.mine,t:0,fi:0,phase:'climb',fT:0,thr:1});
   if(bs.mine){W.kind='replay';W.rec=BESTREC[recKey()];SKIN=null;}
   else{W.kind='puppet';SKIN=skinFor(bs.who);W.target=bs.best.t!=null?LEN+10:bs.best.d;
     W.ending=gradeArc(W.target)>.55?(Math.random()<.5?'stall':'flip'):(Math.random()<.65?'flip':'stall');}
@@ -1148,10 +1150,12 @@ function startSeriesTurn(){
   ohita.textContent=tr('skip');katso.classList.remove('piilo');
   state='watch';SND.crashed=false;sfx.start();}
 function finishWatch(startMine){clearTimeout(W.timer);W.on=false;SKIN=null;katso.classList.add('piilo');parts.length=0;
+  if(W.view){const b=W.view;W.view=null;setWx(W.prevWx);state=b==='end'?'end':'menu';showOv(b);return;}
   if(startMine)startSeriesRun();}
 function endWatch(msg,crashed){if(W.phase==='done')return;W.phase='done';
   if(crashed){dust(B.x,B.y,B.z+.5,WX.dust,30,5);sfx.crash();}
   katsoT.textContent=(W.mine?tr('you'):W.name)+' · '+fmtRes(W.res)+' – '+tr(msg);
+  if(W.view){W.timer=setTimeout(()=>{if(state==='watch')finishWatch(false);},2600);return;}
   W.timer=setTimeout(()=>{if(state!=='watch')return;katsoT.textContent=tr('your_turn');W.timer=setTimeout(()=>{if(state==='watch')finishWatch(true);},900);},1500);}
 // kilpailija ei kaadu ennen omaa tulostaan; tuloksen kohdalla ajo päättyy kuten oikeasti
 function watchCrash(msg,crashed){
@@ -1183,8 +1187,30 @@ function replayStep(dt){const fr=W.rec.frames;if(!fr||!fr.length){endWatch(W.rec
   B.air=!!a.air;B.v=l(a.v,b.v);B.vh=l(a.vh,b.vh);B.wr=l(a.wr,b.wr);B.slip=a.sl;rider.fb=l(a.fb,b.fb);rider.lr=l(a.lr,b.lr);inp.thr=a.thr;
   maxS=a.ms;ajossa=!!a.aj;aika=a.ak;
   if(W.t>=fr[fr.length-1].t)endWatch(W.rec.msg,W.rec.crashed);}
-function recordFrame(dt){recT+=dt;if(REC.length<6000)REC.push({t:recT,x:B.x,y:B.y,z:B.z,hr:B.hr,th:B.th,al:B.alpha,ph:B.phi,pa:B.pa,air:B.air?1:0,v:B.v,vh:B.vh||0,
+function recordFrame(dt){recT+=dt;const lf=REC[REC.length-1];if(dt>0&&lf&&recT-lf.t<1/30)return;if(REC.length<9000)REC.push({t:recT,x:B.x,y:B.y,z:B.z,hr:B.hr,th:B.th,al:B.alpha,ph:B.phi,pa:B.pa,air:B.air?1:0,v:B.v,vh:B.vh||0,
   fb:rider.fb,lr:rider.lr,wr:B.wr,sl:B.slip,thr:inp.thr,ms:maxS,aj:ajossa?1:0,ak:aika});}
+/* ================= parhaan ajon uusinnat =================
+   Jokaisen radan ja luokan paras ajo tallennetaan laitteelle (localStorage, avain mkUusinta_rata_luokka).
+   Ruudut harvennetaan 15 Hz:iin, pyöristetään kokonaisluvuiksi ja tallennetaan erotuksina 36-kantaisina,
+   jolloin minuutin ajo vie noin 40 kt. Katsottaessa ruutujen välit interpoloidaan. */
+const RF=[['t',1000],['x',100],['y',100],['z',100],['hr',100],['th',1000],['al',1000],['ph',1000],['pa',1000],['air',1],['v',10],['vh',10],
+  ['fb',100],['lr',100],['wr',100],['sl',100],['thr',100],['ms',100],['aj',1],['ak',100]];
+function rpKey(t,bk){return 'mkUusinta_'+t.id+'_'+bk.id;}
+function rpEncode(fr){const out=[];let lt=-1;fr.forEach((f,i)=>{if(i===fr.length-1||f.t-lt>=1/15-1e-6){out.push(f);lt=f.t;}});
+  const pv=RF.map(()=>0),p=[];for(const f of out)RF.forEach(([k,sc],j)=>{const q=Math.round((+f[k]||0)*sc);p.push((q-pv[j]).toString(36));pv[j]=q;});return p.join(',');}
+function rpDecode(str){const v=str.split(','),n=RF.length,pv=RF.map(()=>0),fr=[];
+  for(let i=0;i+n<=v.length;i+=n){const f={};RF.forEach(([k,sc],j)=>{pv[j]+=parseInt(v[i+j],36)||0;f[k]=pv[j]/sc;});fr.push(f);}return fr;}
+function rpSave(res,msg,crashed){if(!REC.length)return;const k=rpKey(T,BK),d=JSON.stringify({v:1,wx:WXK,res,msg,crashed,f:rpEncode(REC)});
+  try{localStorage.setItem(k,d);}catch(e){ // tila loppui: poistetaan muut uusinnat ja yritetään uudelleen
+    try{const ks=[];for(let i=0;i<localStorage.length;i++){const q=localStorage.key(i);if(q.startsWith('mkUusinta_')&&q!==k)ks.push(q);}ks.forEach(q=>localStorage.removeItem(q));localStorage.setItem(k,d);}catch(e2){}}}
+function rpLoad(t,bk){try{const o=JSON.parse(lsGet(rpKey(t,bk)));if(!o||o.v!==1||!o.f)return null;const fr=rpDecode(o.f);return fr.length>1?{...o,frames:fr}:null;}catch(e){return null;}}
+function rpHas(t,bk){return !!lsGet(rpKey(t,bk));}
+function startReplay(back){const rp=rpLoad(T,BK);if(!rp)return;
+  ov.classList.add('piilo');ptr.clear();leftP=rightP=null;unlockAudio();
+  const prevWx=WXK;setWx(rp.wx);reset();bestObj.on=false;SKIN=null;parts.length=0;
+  Object.assign(W,{on:true,kind:'replay',view:back,prevWx,name:'',res:rp.res,mine:true,t:0,fi:0,phase:'climb',rec:{frames:rp.frames,msg:rp.msg,crashed:rp.crashed}});
+  katsoT.textContent=tr('rp_title',trackName(T)+' · '+BK.nimi,fmtRes(rp.res));ohita.textContent=tr('rp_back');katso.classList.remove('piilo');
+  state='watch';SND.crashed=false;sfx.start();}
 ohita.addEventListener('click',()=>{if(state==='watch')finishWatch(true);});
 ohita.addEventListener('pointerdown',e=>e.stopPropagation());
 
@@ -1240,7 +1266,7 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
       h+='<p style="font-size:14px">'+tr('practice_intro')+'</p><div class="radat">';
       for(const t of TRACKS){const st=trackStats(t),b=loadBest(t,BK);
         h+='<button class="rata'+(t===T?' valittu':'')+'" data-id="'+t.id+'">'+profileSVG(t)+'<b>'+trackName(t)+'</b><span>'+tr('trk_stats',fmtM(t.pituus),Math.round(st.rise),Math.round(st.max*100))+'</span><span class="ka">'+(b.d?tr('best_x',fmtM(b.d)+(b.t?' · '+fmtT(b.t):'')):tr('not_ridden'))+'</span></button>';}
-      h+='</div><p style="font-size:14px;margin-top:0"><b>'+trackName(T)+':</b> '+tr('dsc_'+T.id)+'</p><p style="font-size:14px;margin:4px 0 0">'+tr('class_label')+'</p><div class="radat luokat">';
+      h+='</div><p style="font-size:14px;margin-top:0"><b>'+trackName(T)+':</b> '+tr('dsc_'+T.id)+'</p>'+(rpHas(T,BK)?'<p style="margin:-4px 0 8px"><button class="pikku rpnap" id="rpKatso">'+tr('rp_watch')+' · '+BK.nimi+'</button></p>':'')+'<p style="font-size:14px;margin:4px 0 0">'+tr('class_label')+'</p><div class="radat luokat">';
       for(const c of CLASSES)h+='<button class="rata luokka'+(c===BK?' valittu':'')+'" data-c="'+c.id+'"><b>'+c.nimi+'</b><span>'+c.hv+' '+tr('hp')+' · '+c.paino+' kg</span><span>'+tr('wheelbase',dec(c.L,2))+'</span></button>';
       h+='</div><p style="font-size:14px;margin-top:0"><b>'+BK.nimi+':</b> '+tr('cls_'+BK.id)+'</p>';
       h+='<p style="font-size:14px;margin:4px 0 0">'+tr('weather_label')+'</p><div class="saat">';
@@ -1271,7 +1297,8 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
     ovP.innerHTML='<p>'+frLine()+'</p>'+frTable(rows);}
   else if(m==='end'){const r=lastResult;ovT.textContent=tr(endMsg);ovB.textContent=tr('new_attempt');
     ovP.innerHTML='<div class="iso">'+fmtM(r.tulos)+'</div>'+(r.valmis?'<p>'+tr('time_x',fmtT(r.aika))+'</p>':'<p>'+tr('left_to_top',fmtM(LEN-r.tulos))+'</p>')+(r.uusi?'<p><b>'+tr('new_record')+'</b></p>':'<p>'+tr('best_x',fmtM(paras)+(parasAika?' · '+fmtT(parasAika):''))+'</p>')
-      +'<p style="font-size:13px">'+trackName(T)+' · '+BK.nimi+' · '+WX.ic+' · '+tr('attempts_n',yritykset)+'</p><p style="font-size:13px">'+tr('next_wx',wxText(nextWX))+'</p>';}
+      +'<p style="font-size:13px">'+trackName(T)+' · '+BK.nimi+' · '+WX.ic+' · '+tr('attempts_n',yritykset)+'</p><p style="font-size:13px">'+tr('next_wx',wxText(nextWX))+'</p>'
+      +(rpHas(T,BK)?'<p style="margin:0"><button class="pikku rpnap" id="rpKatso">'+tr('rp_watch')+'</button></p>':'');}
   else if(m==='sarjaYritys'){const c=SER.cur,n=c.me.length,rows=raceTable(n),pos=rows.findIndex(q=>q.me)+1;
     ovT.textContent=tr(endMsg);
     ovB.textContent=n<3?tr('attempt_n',n+1):tr('race_results');
@@ -1286,6 +1313,7 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
     ovB.textContent=up?(last?tr('new_season'):tr('start_class',CLASSES[SER.ci+1].nimi)):tr('retry_class',CLASSES[SER.ci].nimi);
     let note='';if(!up)note=last?tr('need_title',st[0].p-st[pos-1].p+1):tr('need_top3',st[2].p-st[pos-1].p+1);
     ovP.innerHTML=ladderHTML()+'<p>'+tr('final_of',CLASSES[SER.ci].nimi)+note+'</p>'+tableHTML(st,{pts:1});}
+  const rk=document.getElementById('rpKatso');if(rk)rk.addEventListener('click',()=>startReplay(m));
 }
 function startRun(){ov.classList.add('piilo');ptr.clear();leftP=rightP=null;
   REC=[];recT=0;
@@ -1322,7 +1350,7 @@ setMute(SND.on);
 document.getElementById('musa').addEventListener('click',()=>{audioInit();setMusic(!MUS.on);unlockAudio();});
 setMusic(MUS.on,true);
 document.getElementById('alusta').addEventListener('click',()=>{if(state==='menu')return;
-  if(state==='watch'){finishWatch(false);state='menu';showOv('menu');return;}
+  if(state==='watch'){const v=W.view;finishWatch(false);if(!v){state='menu';showOv('menu');}return;}
   if(state==='play'&&mode==='sarja'&&ajossa){endRun('m_abort',false);return;}
   if(mode==='kaveri'&&FR&&!FR.done&&state==='play'){if(ajossa){endRun('m_abort',false);return;}state='menu';showOv('kaveriVuoro');return;}
   state='menu';showOv('menu');});
@@ -1345,7 +1373,7 @@ let last=performance.now(),acc=0;
 function frame(t){
   const dt=Math.min(.05,(t-last)/1000);last=t;
   updInp();
-  if(state==='play'){acc+=dt;if(ajossa)aika+=dt;while(acc>=1/120){step(1/120);acc-=1/120;if(state!=='play'){acc=0;break;}}if(state==='play'&&mode==='sarja')recordFrame(dt);}
+  if(state==='play'){acc+=dt;if(ajossa)aika+=dt;while(acc>=1/120){step(1/120);acc-=1/120;if(state!=='play'){acc=0;break;}}if(state==='play')recordFrame(dt);}
   else if(state==='watch'&&W.phase!=='done'){
     if(W.kind==='replay')replayStep(dt);
     else{W.t+=dt;acc+=dt;if(ajossa)aika+=dt;while(acc>=1/120){autopilot();step(1/120);puppetAssist(1/120);acc-=1/120;if(state!=='watch'||W.phase==='done'){acc=0;break;}}}}

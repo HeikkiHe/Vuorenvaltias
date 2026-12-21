@@ -17,6 +17,7 @@ Ride a motorcycle straight up a steep slope as far as you can. The game follows 
 - **Kahdeksan rataa**, jotka perustuvat oikeiden kisojen mittoihin ja muotoihin. Nimet ovat keksittyjä.
 - **Kolme luokkaa:** 125cc, 500cc ja Open, kullakin omat tehot, painot, akselivälit ja moottoriäänet.
 - **Kisasarja:** nouse luokasta toiseen pääsemällä sarjan kolmen parhaan joukkoon. Ennen omaa vuoroasi näet siihen asti parhaan suorituksen.
+- **Uusinnat:** jokaisen radan ja luokan paras ajo tallentuu laitteelle, ja sen voi katsoa uudelleen milloin tahansa.
 - **Kaverikisa:** 2–6 pelaajaa ajaa vuorotellen samalla laitteella.
 - **Vaihtuva sää:** aurinko, pöly, kostea maa, sade ja sumu vaikuttavat pitoon.
 - **Kielet:** suomi, englanti ja saksa.
@@ -49,6 +50,7 @@ GitHub Pagesiin: lisää `index.html` ja `musiikki.mp3` repon juureen ja valitse
 - Eight tracks modelled on the dimensions and shapes of real hill climb venues (fictional names).
 - Three classes: 125cc, 500cc and Open, each with its own power, weight, wheelbase and engine sound.
 - Championship mode: finish in the top three to move up a class. Before your turn you watch the best run so far.
+- Replays: your best run on each track and class is saved on the device and can be watched at any time.
 - Friends mode: 2–6 players take turns on one device.
 - Changing weather: sun, dust, damp ground, rain and fog affect grip.
 - Finnish, English and German.
