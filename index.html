@@ -523,7 +523,7 @@ function silentWavUrl(){const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),v=new D
    muuten (esim. file://) käytetään audio-elementin omaa voimakkuutta. */
 const MUS={on:true,el:null,g:null,v:0};
 try{MUS.on=localStorage.getItem('mkMusiikki')!=='0';}catch(e){}
-function musicTarget(){return (state==='play'||state==='watch')?.42:.7;}
+function musicTarget(){return .8;} // sama taso valikossa ja ajossa; musiikin voi vaimentaa omasta painikkeestaan
 function musicStart(){if(!MUS.on||document.hidden)return;
   try{if(!MUS.el){const el=document.createElement('audio');el.src='musiikki.mp3';el.loop=true;el.preload='auto';el.setAttribute('playsinline','');MUS.el=el;MUS.v=musicTarget();
       if(SND.a&&/^https?:$/.test(location.protocol)){try{const src=SND.a.createMediaElementSource(el),g=SND.a.createGain();g.gain.value=MUS.v;src.connect(g);g.connect(SND.a.destination);MUS.g=g;}catch(e){}}
