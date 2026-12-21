@@ -22,7 +22,7 @@ Ride a motorcycle straight up a steep slope as far as you can. The game follows 
 - **Kaverikisa:** 2–6 pelaajaa ajaa vuorotellen samalla laitteella.
 - **Vaihtuva sää:** aurinko, pöly, kostea maa, sade ja sumu vaikuttavat pitoon.
 - **Kielet:** suomi, englanti ja saksa.
-- **Oma tunnusmusiikki** soi valikossa ja ajossa. Musiikin ja äänitehosteet voi vaimentaa kumpikin erikseen. Kappaleen nimi on *Vuorenvaltias*. Heikki Heinonen sävelsi sen kitaralla, ja kappale koostettiin Sunolla.
+- **Oma tunnusmusiikki** soi valikossa ja ajossa. Musiikin ja äänitehosteet voi vaimentaa kumpikin erikseen. Kappaleen nimi on *Vuorenvaltias*. Heikki Heinonen sävelsi sen alun perin kitaralla. Kappaleen sovituksessa ja tuotannossa on hyödynnetty tekoälyä (Suno).
 - **Kevyt toteutus:** ei kirjastoja eikä kuvia. Grafiikka piirretään ja äänitehosteet tuotetaan selaimessa. Ainoa erillinen tiedosto on musiikki.
 
 ## Ohjaus
@@ -40,7 +40,9 @@ Liian taakse nojatessa pyörä keulii ympäri, liian eteen nojatessa takapyörä
 
 Avaa `index.html` selaimessa. Asennuksia ei tarvita.
 
-Pelitiedot (ennätykset, uusinnat, kisasarja ja asetukset) tallentuvat vain laitteen selaimeen. Selaimen välimuistin tai sivustotietojen tyhjentäminen poistaa ne. Musiikki ladataan samasta kansiosta tiedostosta `musiikki.mp3`; ilman sitä peli toimii, mutta hiljaisemmin.
+Pelitiedot (ennätykset, uusinnat, kisasarja ja asetukset) tallentuvat vain laitteen selaimeen. Selaimen välimuistin tai sivustotietojen tyhjentäminen poistaa ne. Safari voi poistaa ne myös itsestään, jos peliä ei ole avattu noin viikkoon, ellei peliä ole lisätty kotivalikkoon.
+
+Valikon alaosan painikkeilla tiedot voi tallentaa varmuuskopiotiedostoon ja palauttaa sieltä, esimerkiksi uudelle laitteelle. Tiedosto pysyy laitteella, eikä peli lähetä mitään verkkoon. Peli pyytää myös selainta säilyttämään tiedot pysyvästi. Musiikki ladataan samasta kansiosta tiedostosta `musiikki.mp3`; ilman sitä peli toimii, mutta hiljaisemmin.
 
 GitHub Pagesiin: lisää `index.html` ja `musiikki.mp3` repon juureen ja valitse **Settings → Pages → Deploy from a branch → main / (root)**.
 
@@ -58,10 +60,10 @@ GitHub Pagesiin: lisää `index.html` ja `musiikki.mp3` repon juureen ja valitse
 - Friends mode: 2–6 players take turns on one device.
 - Changing weather: sun, dust, damp ground, rain and fog affect grip.
 - Finnish, English and German.
-- Original theme music in the menus and while riding. Music and sound effects can each be muted separately. The track is called *Vuorenvaltias*. Heikki Heinonen composed it on guitar, and it was arranged with Suno.
+- Original theme music in the menus and while riding. Music and sound effects can each be muted separately. The track is called *Vuorenvaltias*. Heikki Heinonen originally composed it on guitar. AI (Suno) was used in arranging and producing the track.
 - Lightweight: no libraries or images. Graphics are drawn and sound effects generated in the browser; the only extra file is the music.
 
-**Saved data:** records, replays, the championship and settings are stored only in the device's browser. Clearing the browser cache or site data deletes them.
+**Saved data:** records, replays, the championship and settings are stored only in the device's browser. Clearing the browser cache or site data deletes them, and Safari may delete them on its own if the game hasn't been opened for about a week, unless it has been added to the home screen. The buttons at the bottom of the menu save the data to a backup file and restore it, for example on a new device. The file stays on your device and the game sends nothing over the network.
 
 **Controls:** left thumb up = throttle, down = brake. Right thumb drag down = shift weight back (the rider starts fully forward), sideways = steer. Keyboard: W/Space throttle, S brake, ↓ lean back, N neutral, ← → steer.
 
