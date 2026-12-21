@@ -523,7 +523,7 @@ function silentWavUrl(){const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),v=new D
    muuten (esim. file://) käytetään audio-elementin omaa voimakkuutta. */
 const MUS={on:true,el:null,g:null,v:0};
 try{MUS.on=localStorage.getItem('mkMusiikki')!=='0';}catch(e){}
-function musicTarget(){return (state==='play'||state==='watch')?.32:.55;}
+function musicTarget(){return (state==='play'||state==='watch')?.42:.7;}
 function musicStart(){if(!MUS.on||document.hidden)return;
   try{if(!MUS.el){const el=document.createElement('audio');el.src='musiikki.mp3';el.loop=true;el.preload='auto';el.setAttribute('playsinline','');MUS.el=el;MUS.v=musicTarget();
       if(SND.a&&/^https?:$/.test(location.protocol)){try{const src=SND.a.createMediaElementSource(el),g=SND.a.createGain();g.gain.value=MUS.v;src.connect(g);g.connect(SND.a.destination);MUS.g=g;}catch(e){}}
@@ -573,11 +573,11 @@ function audioUpdate(dt){
   }else{rpm+=(BK.snd.idle-rpm)*Math.min(1,dt*3);gear=0;}
   shiftT=Math.max(0,shiftT-dt);
   const thr=play?inp.thr:0,on=play||(state==='end'&&!SND.crashed);
-  const f=rpm/60,k=.04;
+  const f=rpm/60,k=.04,rk=state==='watch'&&W.kind==='replay'?1.8:1; // uusinnoissa moottori kuuluvammin
   SND.o1.frequency.setTargetAtTime(f,t,k);SND.o2.frequency.setTargetAtTime(f*BK.snd.o2,t,k);SND.lfo.frequency.setTargetAtTime(f*BK.snd.fire,t,k);
   SND.lp.frequency.setTargetAtTime(Math.max(150,280+BK.snd.cut+thr*2000+rpm*.13),t,k);
-  SND.eng.gain.setTargetAtTime(on?(.16+.3*thr)*BK.snd.vol*(shiftT>0?.35:1):0,t,on?.05:.15);
-  SND.exG.gain.setTargetAtTime(.01+.06*thr,t,k);
+  SND.eng.gain.setTargetAtTime(on?(.16+.3*thr)*BK.snd.vol*rk*(shiftT>0?.35:1):0,t,on?.05:.15);
+  SND.exG.gain.setTargetAtTime((.01+.06*thr)*rk,t,k);
   const ground=play&&!B.air;
   SND.grG.gain.setTargetAtTime(ground?B.slip*thr*.16:0,t,.05);
   SND.wiG.gain.setTargetAtTime((play?Math.min(.05,v*v*.00006):0)+(WXK==='polyinen'?.015:0),t,.2);
