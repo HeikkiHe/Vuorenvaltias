@@ -23,6 +23,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:
 #zoom{top:calc(10px + env(safe-area-inset-top))}
 #alusta{top:calc(58px + env(safe-area-inset-top))}
 #aani{top:calc(106px + env(safe-area-inset-top))}
+#musa{top:calc(154px + env(safe-area-inset-top))}
 #ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,18,14,.5);z-index:10;padding:calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box;height:100%}
 #ov.piilo{display:none}
 #katso{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:rgba(15,24,19,.85);color:#fff;padding:8px 8px 8px 14px;border-radius:3px 3px 12px 3px;border-left:4px solid #e8682a;z-index:6;font-size:14px;font-weight:600;max-width:94vw;box-shadow:0 4px 20px rgba(0,0,0,.3)}
@@ -71,6 +72,9 @@ summary{cursor:pointer;color:#fff;font:italic 700 14px var(--disp);font-stretch:
 .kielet{display:flex;gap:6px;justify-content:center;margin:0 0 10px}
 .kieli{background:none;color:#97a69b;border:none;border-bottom:2px solid transparent;padding:2px 4px;font:italic 800 13px var(--disp);font-stretch:condensed;letter-spacing:.1em}
 .kieli.valittu{color:#fff;border-bottom-color:var(--or)}
+.kieli.musanap{margin-left:10px;padding:0 4px;border-left:1px solid rgba(255,255,255,.15);border-bottom:none;display:flex;align-items:center}
+.musanap svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.musanap .tay{fill:currentColor}
+.musanap[aria-pressed=false]{color:var(--kel)}
 .saat{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:5px 0}
 .saa{background:rgba(255,255,255,.05);border:none;border-bottom:3px solid transparent;border-radius:4px;padding:6px 2px 4px;color:var(--tx);font:inherit;font-size:20px;line-height:1.1}
 .saa small{display:block;font-size:10.5px;color:#c3cfc6;margin-top:2px;line-height:1.15}
@@ -136,7 +140,8 @@ p.pieni{font:italic 700 13px var(--disp)!important;font-stretch:condensed;text-t
 <canvas id="c"></canvas>
 <button class="nap" id="zoom" aria-label="Kuvan etäisyys"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></button>
 <button class="nap" id="alusta" aria-label="Valikko"><svg viewBox="0 0 24 24"><path d="M6 6.5h14M5 12h14M4 17.5h14"/></svg></button>
-<button class="nap" id="aani" aria-label="Äänet päälle tai pois"></button>
+<button class="nap" id="aani" aria-label="Äänitehosteet päälle tai pois"></button>
+<button class="nap" id="musa" aria-label="Musiikki päälle tai pois"></button>
 <div id="katso" class="piilo"><span id="katsoT"></span><button id="ohita"></button></div>
 <div id="ov"><div class="kortti"><h1 id="ovT"></h1><div id="ovP"></div><div class="napit"><button id="ovB2" class="main toinen" style="display:none">Vaihda rataa</button><button id="ovB" class="main"></button></div></div></div>
 <script>
@@ -150,7 +155,7 @@ fi:{title:'Vuorenvaltias',tab_friends:'Kaverikisa',fr_intro:'Ajakaa vuorotellen 
  restart:'Aloita sarja alusta',restart_sure:'Varmasti? Napauta uudelleen',start_series:'Aloita kisasarja',ride_attempt:'Aja yritys {0}/3',
  race_results:'Kisan tulokset',series_results:'Sarjan tulokset',ride:'Aja',practice_intro:'Harjoittele vapaasti: valitse rata, luokka ja sää.',
  trk_stats:'{0} · nousu {1} m · jyrkin {2} %',best_x:'Paras {0}',not_ridden:'Ei vielä ajettu',class_label:'Luokka:',weather_label:'Sää:',
- wheelbase:'akseliväli {0} m',hp:'hv',new_attempt:'Uusi yritys',change_track:'Vaihda rataa',menu:'Valikko',a_zoom:'Kuvan etäisyys',a_sound:'Äänet päälle tai pois',time_x:'Aika {0}',
+ wheelbase:'akseliväli {0} m',hp:'hv',new_attempt:'Uusi yritys',change_track:'Vaihda rataa',menu:'Valikko',a_zoom:'Kuvan etäisyys',a_sound:'Äänitehosteet päälle tai pois',a_music:'Musiikki päälle tai pois',time_x:'Aika {0}',
  left_to_top:'Huipulle jäi {0}',new_record:'Uusi ennätys!',attempts_n:'yrityksiä: {0}',you_now:'Olet nyt <b>{0}</b>',
  won_race:'🏆 Voitit kisan!',podium:'Palkintopallille: {0}',placed:'Sijoituit {0}',next_race:'Seuraava kisa',race_line:'{0} · {1} · kisa {2}/{3}',
  champion:'🏆 Olet Open-mestari!',champ_pos:'Mestaruussarjan {0} sija',series_over:'Sarja päättyi: {0}',promoted:'Nousit luokkaan {0}!',
@@ -177,7 +182,7 @@ en:{title:'Vuorenvaltias',tab_friends:'Friends',fr_intro:'Take turns on the same
  restart:'Restart championship',restart_sure:'Sure? Tap again',start_series:'Start championship',ride_attempt:'Ride attempt {0}/3',
  race_results:'Race results',series_results:'Championship results',ride:'Ride',practice_intro:'Practise freely: choose a track, class and weather.',
  trk_stats:'{0} · climb {1} m · steepest {2} %',best_x:'Best {0}',not_ridden:'Not ridden yet',class_label:'Class:',weather_label:'Weather:',
- wheelbase:'wheelbase {0} m',hp:'hp',new_attempt:'Try again',change_track:'Change track',menu:'Menu',a_zoom:'Camera distance',a_sound:'Sound on or off',time_x:'Time {0}',
+ wheelbase:'wheelbase {0} m',hp:'hp',new_attempt:'Try again',change_track:'Change track',menu:'Menu',a_zoom:'Camera distance',a_sound:'Sound effects on or off',a_music:'Music on or off',time_x:'Time {0}',
  left_to_top:'{0} short of the top',new_record:'New record!',attempts_n:'attempts: {0}',you_now:'You are now <b>{0}</b>',
  won_race:'🏆 You won the race!',podium:'On the podium: {0}',placed:'You finished {0}',next_race:'Next race',race_line:'{0} · {1} · race {2}/{3}',
  champion:'🏆 You are the Open champion!',champ_pos:'{0} in the title championship',series_over:'Championship over: {0}',promoted:'Promoted to {0}!',
@@ -204,7 +209,7 @@ de:{title:'Vuorenvaltias',tab_friends:'Mit Freunden',fr_intro:'Fahrt abwechselnd
  restart:'Meisterschaft neu starten',restart_sure:'Sicher? Nochmal tippen',start_series:'Meisterschaft starten',ride_attempt:'Versuch {0}/3 fahren',
  race_results:'Rennergebnis',series_results:'Meisterschaftsergebnis',ride:'Fahren',practice_intro:'Freies Training: Wähle Strecke, Klasse und Wetter.',
  trk_stats:'{0} · Anstieg {1} m · max. {2} %',best_x:'Bestwert {0}',not_ridden:'Noch nicht gefahren',class_label:'Klasse:',weather_label:'Wetter:',
- wheelbase:'Radstand {0} m',hp:'PS',new_attempt:'Neuer Versuch',change_track:'Strecke wechseln',menu:'Menü',a_zoom:'Kameraabstand',a_sound:'Ton an oder aus',time_x:'Zeit {0}',
+ wheelbase:'Radstand {0} m',hp:'PS',new_attempt:'Neuer Versuch',change_track:'Strecke wechseln',menu:'Menü',a_zoom:'Kameraabstand',a_sound:'Soundeffekte an oder aus',a_music:'Musik an oder aus',time_x:'Zeit {0}',
  left_to_top:'Bis zum Gipfel fehlten {0}',new_record:'Neuer Rekord!',attempts_n:'Versuche: {0}',you_now:'Du bist jetzt <b>{0}</b>',
  won_race:'🏆 Rennsieg!',podium:'Auf dem Podium: {0}',placed:'Du wurdest {0}',next_race:'Nächstes Rennen',race_line:'{0} · {1} · Rennen {2}/{3}',
  champion:'🏆 Du bist Open-Meister!',champ_pos:'Platz {0} in der Meisterklasse',series_over:'Meisterschaft beendet: {0}',promoted:'Aufstieg in die {0}!',
@@ -233,7 +238,7 @@ function dec(v,d=1){const t=v.toFixed(d);return LANG==='en'?t:t.replace('.',',')
 function ord(n){if(LANG!=='en')return n+'.';const m=n%100;return n+((m>10&&m<14)?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th');}
 function trackName(t){return tr('trk_'+t.id);}
 function applyLang(){document.documentElement.lang=LANG;document.title=tr('title');
-  [['zoom','a_zoom'],['alusta','menu'],['aani','a_sound']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.setAttribute('aria-label',tr(k));});}
+  [['zoom','a_zoom'],['alusta','menu'],['aani','a_sound'],['musa','a_music']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.setAttribute('aria-label',tr(k));});}
 applyLang();
 
 /* ================= sää =================
@@ -503,6 +508,24 @@ function silentWavUrl(){const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),v=new D
   v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++)v.setInt16(44+i*2,(i&1)?1:-1,true);
   return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));}
+/* ================= musiikki =================
+   Taustamusiikki soi valikossa ja ajossa. Oma painike vaimentaa sen äänitehosteista riippumatta.
+   Https-sivulla musiikki kulkee Web Audion kautta, jolloin voimakkuutta voi säätää myös iPhonessa;
+   muuten (esim. file://) käytetään audio-elementin omaa voimakkuutta. */
+const MUS={on:true,el:null,g:null,v:0};
+try{MUS.on=localStorage.getItem('mkMusiikki')!=='0';}catch(e){}
+function musicTarget(){return (state==='play'||state==='watch')?.32:.55;}
+function musicStart(){if(!MUS.on||document.hidden)return;
+  try{if(!MUS.el){const el=document.createElement('audio');el.src='musiikki.mp3';el.loop=true;el.preload='auto';el.setAttribute('playsinline','');MUS.el=el;MUS.v=musicTarget();
+      if(SND.a&&/^https?:$/.test(location.protocol)){try{const src=SND.a.createMediaElementSource(el),g=SND.a.createGain();g.gain.value=MUS.v;src.connect(g);g.connect(SND.a.destination);MUS.g=g;}catch(e){}}
+      if(!MUS.g)el.volume=MUS.v;}
+    if(MUS.el.paused){const pr=MUS.el.play();if(pr&&pr.catch)pr.catch(()=>{});}}catch(e){}}
+function musicUpdate(dt){if(!MUS.el||MUS.el.paused)return;const t=musicTarget();if(Math.abs(t-MUS.v)<.002)return;
+  MUS.v+=(t-MUS.v)*Math.min(1,dt*2);if(MUS.g)MUS.g.gain.value=MUS.v;else MUS.el.volume=Math.max(0,Math.min(1,MUS.v));}
+function setMusic(on,init){MUS.on=on;try{localStorage.setItem('mkMusiikki',on?'1':'0');}catch(e){}
+  document.querySelectorAll('#musa,.musanap').forEach(me=>{me.innerHTML=musicIcon(on);me.setAttribute('aria-pressed',on?'false':'true');});
+  if(init)return;if(on)musicStart();else if(MUS.el&&!MUS.el.paused)MUS.el.pause();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(MUS.el&&!MUS.el.paused)MUS.el.pause();}else if(MUS.on&&MUS.el)musicStart();});
 function unlockAudio(){
   try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch(e){}
   try{if(!SND.el){const el=document.createElement('audio');el.src=silentWavUrl();el.loop=true;el.setAttribute('playsinline','');el.preload='auto';SND.el=el;}
@@ -511,8 +534,9 @@ function unlockAudio(){
   const a=SND.a;if(!a)return;
   if(a.state!=='running'){const pr=a.resume();if(pr&&pr.catch)pr.catch(()=>{});}
   try{const b=a.createBuffer(1,1,a.sampleRate),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0);}catch(e){}
+  musicStart();
 }
-['touchend','click','pointerup','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!SND.a||SND.a.state!=='running'||(SND.el&&SND.el.paused))unlockAudio();},{capture:true,passive:true}));
+['touchend','click','pointerup','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(!SND.a||SND.a.state!=='running'||(SND.el&&SND.el.paused)||(MUS.on&&(!MUS.el||MUS.el.paused)))unlockAudio();},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SND.a&&SND.a.state!=='running')SND.a.resume().catch(()=>{});});
 const sfx={
   land(v){burst(.3,260,.7,Math.min(.9,.15+v*.06));blip(90,.25,'sine',Math.min(.7,.2+v*.04),40);},
@@ -524,6 +548,7 @@ const sfx={
   record(){blip(784,.2,'triangle',.2,null,.6);blip(1175,.4,'triangle',.22,null,.8);}
 };
 function audioUpdate(dt){
+  musicUpdate(dt);
   const a=SND.a;if(!a)return;const t=a.currentTime;
   const play=state==='play'||(state==='watch'&&W.phase!=='done'),v=Math.max(0,B.air?B.vh:B.v);
   // kierrokset ja vaihteet
@@ -1190,7 +1215,9 @@ function startFriendRun(){mode='kaveri';const c=CLASSES.find(q=>q.id===FR.cls),t
 function frRecord(res){FR.res[FR.idx].push(res);FR.idx++;if(FR.idx>=FR.players.length){FR.idx=0;FR.round++;}if(FR.round>=3)FR.done=true;}
 const ovB2=document.getElementById('ovB2'),ov=document.getElementById('ov'),ovT=document.getElementById('ovT'),ovP=document.getElementById('ovP'),ovB=document.getElementById('ovB');
 let ovMode='menu';const ovK=ov.querySelector('.kortti');
-function langHTML(){return '<div class="kielet">'+['fi','en','de'].map(l=>'<button class="kieli'+(l===LANG?' valittu':'')+'" data-l="'+l+'">'+l.toUpperCase()+'</button>').join('')+'</div>';}
+function musicIcon(on){return '<svg viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12"/><circle class="tay" cx="6.5" cy="17.5" r="2.5"/><circle class="tay" cx="16.5" cy="15.5" r="2.5"/>'+(on?'':'<path d="M3 3l18 18" stroke="#e8682a"/>')+'</svg>';}
+function langHTML(){return '<div class="kielet">'+['fi','en','de'].map(l=>'<button class="kieli'+(l===LANG?' valittu':'')+'" data-l="'+l+'">'+l.toUpperCase()+'</button>').join('')
+  +'<button class="kieli musanap" aria-label="'+tr('a_music')+'" title="'+tr('a_music')+'" aria-pressed="'+(MUS.on?'false':'true')+'">'+musicIcon(MUS.on)+'</button></div>';}
 function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m-'+m;
   ovB2.style.display=(m==='end'||m==='sarjaYritys'||m==='kisaTulos'||m==='sarjaTulos'||m==='kaveriVuoro'||m==='kaveriYritys'||m==='kaveriTulos')?'':'none';
   ovB2.textContent=m==='end'?tr('change_track'):tr('menu');
@@ -1222,7 +1249,8 @@ function showOv(m){ovMode=m;ov.classList.remove('piilo');ovK.className='kortti m
     }
     h+=tr('help')+'<p class="copy">© 2026 Heikki Heinonen · GPL-3.0</p>';
     ovP.innerHTML=h;
-    ovP.querySelectorAll('.kieli').forEach(el=>el.addEventListener('click',()=>{LANG=el.dataset.l;lsSet('mkKieli',LANG);applyLang();showOv('menu');}));
+    ovP.querySelectorAll('.musanap').forEach(el=>el.addEventListener('click',()=>{audioInit();setMusic(!MUS.on);unlockAudio();}));
+    ovP.querySelectorAll('.kieli[data-l]').forEach(el=>el.addEventListener('click',()=>{LANG=el.dataset.l;lsSet('mkKieli',LANG);applyLang();showOv('menu');}));
     ovP.querySelectorAll('.pnimi').forEach(el=>el.addEventListener('input',()=>{frNames[+el.dataset.i]=el.value;frSave();}));
     ovP.querySelectorAll('.pois').forEach(el=>el.addEventListener('click',()=>{frNames.splice(+el.dataset.i,1);frSave();showOv('menu');}));
     const li=document.getElementById('lisaa');if(li)li.addEventListener('click',()=>{if(frNames.length<6)frNames.push('');frSave();showOv('menu');});
@@ -1291,12 +1319,14 @@ ovB2.addEventListener('click',()=>{state='menu';if(ovMode==='end')menuTab='harjo
 document.getElementById('zoom').addEventListener('click',()=>{unlockAudio();zi=(zi+1)%ZL.length;});
 document.getElementById('aani').addEventListener('click',()=>{unlockAudio();setMute(!SND.on);});
 setMute(SND.on);
+document.getElementById('musa').addEventListener('click',()=>{audioInit();setMusic(!MUS.on);unlockAudio();});
+setMusic(MUS.on,true);
 document.getElementById('alusta').addEventListener('click',()=>{if(state==='menu')return;
   if(state==='watch'){finishWatch(false);state='menu';showOv('menu');return;}
   if(state==='play'&&mode==='sarja'&&ajossa){endRun('m_abort',false);return;}
   if(mode==='kaveri'&&FR&&!FR.done&&state==='play'){if(ajossa){endRun('m_abort',false);return;}state='menu';showOv('kaveriVuoro');return;}
   state='menu';showOv('menu');});
-['zoom','alusta','aani'].forEach(id=>document.getElementById(id).addEventListener('pointerdown',e=>e.stopPropagation()));
+['zoom','alusta','aani','musa'].forEach(id=>document.getElementById(id).addEventListener('pointerdown',e=>e.stopPropagation()));
 
 /* ================= silmukka ================= */
 BK=CLASSES.find(c=>c.id===lsGet('mkLuokka'))||CLASSES[1];L=BK.L;HC=BK.hc;

@@ -20,7 +20,8 @@ Ride a motorcycle straight up a steep slope as far as you can. The game follows 
 - **Kaverikisa:** 2–6 pelaajaa ajaa vuorotellen samalla laitteella.
 - **Vaihtuva sää:** aurinko, pöly, kostea maa, sade ja sumu vaikuttavat pitoon.
 - **Kielet:** suomi, englanti ja saksa.
-- **Yksi tiedosto:** ei kirjastoja, ei kuvia eikä äänitiedostoja. Grafiikka piirretään ja äänet tuotetaan selaimessa.
+- **Oma tunnusmusiikki** soi valikossa ja ajossa. Musiikin ja äänitehosteet voi vaimentaa kumpikin erikseen. Kappaleen nimi on *Vuorenvaltias*. Heikki Heinonen sävelsi sen kitaralla, ja kappale koostettiin Sunolla.
+- **Kevyt toteutus:** ei kirjastoja eikä kuvia. Grafiikka piirretään ja äänitehosteet tuotetaan selaimessa. Ainoa erillinen tiedosto on musiikki.
 
 ## Ohjaus
 
@@ -35,9 +36,9 @@ Liian taakse nojatessa pyörä keulii ympäri, liian eteen nojatessa takapyörä
 
 ## Käyttö
 
-Avaa `index.html` selaimessa. Muita tiedostoja tai asennuksia ei tarvita.
+Avaa `index.html` selaimessa. Asennuksia ei tarvita. Musiikki ladataan samasta kansiosta tiedostosta `musiikki.mp3`; ilman sitä peli toimii, mutta hiljaisemmin.
 
-GitHub Pagesiin: lisää `index.html` repon juureen ja valitse **Settings → Pages → Deploy from a branch → main / (root)**.
+GitHub Pagesiin: lisää `index.html` ja `musiikki.mp3` repon juureen ja valitse **Settings → Pages → Deploy from a branch → main / (root)**.
 
 ---
 
@@ -51,7 +52,8 @@ GitHub Pagesiin: lisää `index.html` repon juureen ja valitse **Settings → Pa
 - Friends mode: 2–6 players take turns on one device.
 - Changing weather: sun, dust, damp ground, rain and fog affect grip.
 - Finnish, English and German.
-- A single HTML file with no libraries, images or sound files.
+- Original theme music in the menus and while riding. Music and sound effects can each be muted separately. The track is called *Vuorenvaltias*. Heikki Heinonen composed it on guitar, and it was arranged with Suno.
+- Lightweight: no libraries or images. Graphics are drawn and sound effects generated in the browser; the only extra file is the music.
 
 **Controls:** left thumb up = throttle, down = brake. Right thumb drag down = shift weight back (the rider starts fully forward), sideways = steer. Keyboard: W/Space throttle, S brake, ↓ lean back, N neutral, ← → steer.
 
