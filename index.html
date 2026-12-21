@@ -17,7 +17,9 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#8fb7d6;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none}
 canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
-.nap{position:fixed;right:calc(10px + env(safe-area-inset-right));width:42px;height:42px;border-radius:12px;border:none;background:rgba(15,25,20,.55);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;z-index:5}
+.nap{position:fixed;right:calc(10px + env(safe-area-inset-right));width:42px;height:42px;padding:0;border:none;color:#fff;display:flex;align-items:center;justify-content:center;z-index:5;background:linear-gradient(180deg,rgba(31,42,36,.85),rgba(14,19,16,.85));clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));box-shadow:inset 0 -3px 0 #e8682a}
+.nap svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.nap .tay{fill:#fff}
+.nap:active{background:linear-gradient(180deg,#ff8b3e,#e8682a);box-shadow:inset 0 -3px 0 #a8420f}
 #zoom{top:calc(10px + env(safe-area-inset-top))}
 #alusta{top:calc(58px + env(safe-area-inset-top))}
 #aani{top:calc(106px + env(safe-area-inset-top))}
@@ -132,9 +134,9 @@ p.pieni{font:italic 700 13px var(--disp)!important;font-stretch:condensed;text-t
 </head>
 <body>
 <canvas id="c"></canvas>
-<button class="nap" id="zoom" aria-label="Etäisyys">🔍</button>
-<button class="nap" id="alusta" aria-label="Valikko">☰</button>
-<button class="nap" id="aani" aria-label="Äänet">🔊</button>
+<button class="nap" id="zoom" aria-label="Kuvan etäisyys"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg></button>
+<button class="nap" id="alusta" aria-label="Valikko"><svg viewBox="0 0 24 24"><path d="M6 6.5h14M5 12h14M4 17.5h14"/></svg></button>
+<button class="nap" id="aani" aria-label="Äänet päälle tai pois"></button>
 <div id="katso" class="piilo"><span id="katsoT"></span><button id="ohita"></button></div>
 <div id="ov"><div class="kortti"><h1 id="ovT"></h1><div id="ovP"></div><div class="napit"><button id="ovB2" class="main toinen" style="display:none">Vaihda rataa</button><button id="ovB" class="main"></button></div></div></div>
 <script>
@@ -148,7 +150,7 @@ fi:{title:'Vuorenvaltias',tab_friends:'Kaverikisa',fr_intro:'Ajakaa vuorotellen 
  restart:'Aloita sarja alusta',restart_sure:'Varmasti? Napauta uudelleen',start_series:'Aloita kisasarja',ride_attempt:'Aja yritys {0}/3',
  race_results:'Kisan tulokset',series_results:'Sarjan tulokset',ride:'Aja',practice_intro:'Harjoittele vapaasti: valitse rata, luokka ja sää.',
  trk_stats:'{0} · nousu {1} m · jyrkin {2} %',best_x:'Paras {0}',not_ridden:'Ei vielä ajettu',class_label:'Luokka:',weather_label:'Sää:',
- wheelbase:'akseliväli {0} m',hp:'hv',new_attempt:'Uusi yritys',change_track:'Vaihda rataa',menu:'Valikko',time_x:'Aika {0}',
+ wheelbase:'akseliväli {0} m',hp:'hv',new_attempt:'Uusi yritys',change_track:'Vaihda rataa',menu:'Valikko',a_zoom:'Kuvan etäisyys',a_sound:'Äänet päälle tai pois',time_x:'Aika {0}',
  left_to_top:'Huipulle jäi {0}',new_record:'Uusi ennätys!',attempts_n:'yrityksiä: {0}',you_now:'Olet nyt <b>{0}</b>',
  won_race:'🏆 Voitit kisan!',podium:'Palkintopallille: {0}',placed:'Sijoituit {0}',next_race:'Seuraava kisa',race_line:'{0} · {1} · kisa {2}/{3}',
  champion:'🏆 Olet Open-mestari!',champ_pos:'Mestaruussarjan {0} sija',series_over:'Sarja päättyi: {0}',promoted:'Nousit luokkaan {0}!',
@@ -175,7 +177,7 @@ en:{title:'Vuorenvaltias',tab_friends:'Friends',fr_intro:'Take turns on the same
  restart:'Restart championship',restart_sure:'Sure? Tap again',start_series:'Start championship',ride_attempt:'Ride attempt {0}/3',
  race_results:'Race results',series_results:'Championship results',ride:'Ride',practice_intro:'Practise freely: choose a track, class and weather.',
  trk_stats:'{0} · climb {1} m · steepest {2} %',best_x:'Best {0}',not_ridden:'Not ridden yet',class_label:'Class:',weather_label:'Weather:',
- wheelbase:'wheelbase {0} m',hp:'hp',new_attempt:'Try again',change_track:'Change track',menu:'Menu',time_x:'Time {0}',
+ wheelbase:'wheelbase {0} m',hp:'hp',new_attempt:'Try again',change_track:'Change track',menu:'Menu',a_zoom:'Camera distance',a_sound:'Sound on or off',time_x:'Time {0}',
  left_to_top:'{0} short of the top',new_record:'New record!',attempts_n:'attempts: {0}',you_now:'You are now <b>{0}</b>',
  won_race:'🏆 You won the race!',podium:'On the podium: {0}',placed:'You finished {0}',next_race:'Next race',race_line:'{0} · {1} · race {2}/{3}',
  champion:'🏆 You are the Open champion!',champ_pos:'{0} in the title championship',series_over:'Championship over: {0}',promoted:'Promoted to {0}!',
@@ -202,7 +204,7 @@ de:{title:'Vuorenvaltias',tab_friends:'Mit Freunden',fr_intro:'Fahrt abwechselnd
  restart:'Meisterschaft neu starten',restart_sure:'Sicher? Nochmal tippen',start_series:'Meisterschaft starten',ride_attempt:'Versuch {0}/3 fahren',
  race_results:'Rennergebnis',series_results:'Meisterschaftsergebnis',ride:'Fahren',practice_intro:'Freies Training: Wähle Strecke, Klasse und Wetter.',
  trk_stats:'{0} · Anstieg {1} m · max. {2} %',best_x:'Bestwert {0}',not_ridden:'Noch nicht gefahren',class_label:'Klasse:',weather_label:'Wetter:',
- wheelbase:'Radstand {0} m',hp:'PS',new_attempt:'Neuer Versuch',change_track:'Strecke wechseln',menu:'Menü',time_x:'Zeit {0}',
+ wheelbase:'Radstand {0} m',hp:'PS',new_attempt:'Neuer Versuch',change_track:'Strecke wechseln',menu:'Menü',a_zoom:'Kameraabstand',a_sound:'Ton an oder aus',time_x:'Zeit {0}',
  left_to_top:'Bis zum Gipfel fehlten {0}',new_record:'Neuer Rekord!',attempts_n:'Versuche: {0}',you_now:'Du bist jetzt <b>{0}</b>',
  won_race:'🏆 Rennsieg!',podium:'Auf dem Podium: {0}',placed:'Du wurdest {0}',next_race:'Nächstes Rennen',race_line:'{0} · {1} · Rennen {2}/{3}',
  champion:'🏆 Du bist Open-Meister!',champ_pos:'Platz {0} in der Meisterklasse',series_over:'Meisterschaft beendet: {0}',promoted:'Aufstieg in die {0}!',
@@ -230,7 +232,8 @@ function tr(k,...a){let s=(STR[LANG]&&STR[LANG][k])??STR.fi[k]??k;a.forEach((v,i
 function dec(v,d=1){const t=v.toFixed(d);return LANG==='en'?t:t.replace('.',',');}
 function ord(n){if(LANG!=='en')return n+'.';const m=n%100;return n+((m>10&&m<14)?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th');}
 function trackName(t){return tr('trk_'+t.id);}
-function applyLang(){document.documentElement.lang=LANG;document.title=tr('title');}
+function applyLang(){document.documentElement.lang=LANG;document.title=tr('title');
+  [['zoom','a_zoom'],['alusta','menu'],['aani','a_sound']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.setAttribute('aria-label',tr(k));});}
 applyLang();
 
 /* ================= sää =================
@@ -471,7 +474,7 @@ function audioInit(){
   Object.assign(SND,{o1,o2,lfo,lp,eng,exG,grG,wiG,crA,crG,crF,raG});
 }
 function setMute(on){SND.on=on;try{localStorage.setItem('mkAani',on?'1':'0');}catch(e){}
-  document.getElementById('aani').textContent=on?'🔊':'🔇';
+  const ae=document.getElementById('aani');ae.innerHTML='<svg viewBox="0 0 24 24"><path class="tay" d="M3.5 9.5h3l5-4v13l-5-4h-3z"/>'+(on?'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>':'<path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>')+'</svg>';ae.setAttribute('aria-pressed',on?'false':'true');
   if(SND.a)SND.master.gain.setTargetAtTime(on?.8:0,SND.a.currentTime,.05);}
 function blip(f,dur,type,vol,f2,delay=0){const a=SND.a;if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(SND.master);o.start(t);o.stop(t+dur+.05);}
@@ -946,21 +949,25 @@ const SAFE={t:0,l:0,b:0};
 (function(){const d=document.createElement('div');d.style.cssText='position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);bottom:env(safe-area-inset-bottom);visibility:hidden';document.body.appendChild(d);const r=()=>{const cs=getComputedStyle(d);SAFE.t=parseFloat(cs.top)||0;SAFE.l=parseFloat(cs.left)||0;SAFE.b=parseFloat(cs.bottom)||0;};r();addEventListener('resize',r);})();
 function fmtT(t){const m=Math.floor(t/60),s2=t-m*60;return m+':'+(s2<10?'0':'')+dec(s2);}
 function fmtM(v){return dec(Math.max(0,v))+' m';}
-function panel(x,y,w,h){ctx.fillStyle='rgba(15,24,19,.6)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,12):ctx.rect(x,y,w,h);ctx.fill();}
+const DFONT='"Avenir Next Condensed","Helvetica Neue Condensed","Roboto Condensed","sans-serif-condensed","Arial Narrow",system-ui,sans-serif';
+/* valikkokorttien tapaan viistetyt kulmat (oikea ylä ja vasen ala) */
+function plate(x,y,w,h,c=10){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w-c,y);ctx.lineTo(x+w,y+c);ctx.lineTo(x+w,y+h);ctx.lineTo(x+c,y+h);ctx.lineTo(x,y+h-c);ctx.closePath();}
+function panel(x,y,w,h,a=.8){const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'rgba(31,42,36,'+a+')');g.addColorStop(1,'rgba(14,19,16,'+a+')');
+  ctx.fillStyle=g;plate(x,y,w,h);ctx.fill();ctx.fillStyle='#e8682a';ctx.fillRect(x,y,4,h-10);}
 function drawHud(){
   const top=10+SAFE.t,lft=10+SAFE.l;
   panel(lft,top,132,92);
-  ctx.fillStyle='#fff';ctx.font='700 22px system-ui,sans-serif';ctx.textBaseline='top';
-  ctx.fillText(fmtM(ajossa?(state==='watch'&&W.res&&W.res.t==null?Math.min(arcOf(maxS),W.res.d):arcOf(maxS)):0),lft+10,top+7);
+  ctx.fillStyle='#fff';ctx.font='italic 800 25px '+DFONT;ctx.textBaseline='top';
+  ctx.fillText(fmtM(ajossa?(state==='watch'&&W.res&&W.res.t==null?Math.min(arcOf(maxS),W.res.d):arcOf(maxS)):0),lft+12,top+5);
   ctx.font='13.5px system-ui,sans-serif';ctx.fillStyle='#d8e4da';
-  if(mode==='kaveri'&&FR&&state==='play'){ctx.fillText(tr('fr_hud',FR.players[FR.idx].n,FR.round+1),lft+10,top+34);}else if(mode==='sarja'&&SER&&SER.cur){const th=thirdTarget();ctx.fillText(tr('hud_att',Math.min(3,SER.cur.me.length+1),th?(th.t!=null?'🏁':fmtM(th.d)):'–'),lft+10,top+34);}else ctx.fillText(tr('best_x',fmtM(paras)),lft+10,top+34);
-  ctx.fillText(Math.round(Math.abs(B.air?B.vh:B.v)*3.6)+' km/h · '+fmtT(aika),lft+10,top+52);
-  ctx.fillText(tr('hud_grade',Math.round(Math.max(0,gradeAt(-B.x))*100)),lft+10,top+70);
+  if(mode==='kaveri'&&FR&&state==='play'){ctx.fillText(tr('fr_hud',FR.players[FR.idx].n,FR.round+1),lft+12,top+34);}else if(mode==='sarja'&&SER&&SER.cur){const th=thirdTarget();ctx.fillText(tr('hud_att',Math.min(3,SER.cur.me.length+1),th?(th.t!=null?'🏁':fmtM(th.d)):'–'),lft+12,top+34);}else ctx.fillText(tr('best_x',fmtM(paras)),lft+10,top+34);
+  ctx.fillText(Math.round(Math.abs(B.air?B.vh:B.v)*3.6)+' km/h · '+fmtT(aika),lft+12,top+52);
+  ctx.fillText(tr('hud_grade',Math.round(Math.max(0,gradeAt(-B.x))*100)),lft+12,top+70);
   const gw=Math.min(170,Wd-(lft+142)-62),gh=92,gx=Math.max(Wd/2-gw/2,lft+142),gy=top;
   if(gw<110)return;
   const dang=!B.air&&B.phi>.7,slp=B.slip>0;
   panel(gx,gy,gw,gh);
-  if(dang||slp){ctx.strokeStyle=dang?'#ff4a3a':'#ffb020';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect?ctx.roundRect(gx+1,gy+1,gw-2,gh-2,11):ctx.rect(gx,gy,gw,gh);ctx.stroke();}
+  if(dang||slp){ctx.strokeStyle=dang?'#ff4a3a':'#ffb020';ctx.lineWidth=2.5;plate(gx+1.25,gy+1.25,gw-2.5,gh-2.5,9);ctx.stroke();}
   ctx.save();ctx.beginPath();ctx.rect(gx,gy,gw,gh-16);ctx.clip();
   const k=Math.min(gw*.6/(L+.3),26),ox=gx+gw*.26,oy=gy+gh-26-(B.air?Math.min(14,(B.z-H(B.x,B.y))*k*.4):0);
   const ga=B.air?groundAlpha(B.x,B.y,B.th,1):B.alpha,ang=B.air?B.pa:B.alpha+B.phi;
@@ -973,10 +980,12 @@ function drawHud(){
   bikeShape(map,rider.fb,0,1.4,1);
   ctx.restore();
   const bw=gw-20,bx=gx+10,by=gy+gh-12,u=Math.min(1,B.use);
-  ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(bx,by,bw,5);
-  ctx.fillStyle=slp?'#ff9a20':(u>.8?'#ffd84a':'#5fd37a');ctx.fillRect(bx,by,bw*u,5);
+  const nS=12,sw=(bw-(nS-1)*2)/nS,on=u*nS;
+  for(let i=0;i<nS;i++){const x0=bx+i*(sw+2),f=Math.max(0,Math.min(1,on-i));
+    ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.moveTo(x0+2,by);ctx.lineTo(x0+sw+2,by);ctx.lineTo(x0+sw,by+6);ctx.lineTo(x0,by+6);ctx.fill();
+    if(f>0){ctx.fillStyle=slp?'#ff9a20':(i>=nS*.8?'#ffd84a':'#5fd37a');ctx.beginPath();ctx.moveTo(x0+2,by);ctx.lineTo(x0+2+sw*f,by);ctx.lineTo(x0+sw*f,by+6);ctx.lineTo(x0,by+6);ctx.fill();}}
   ctx.font='600 12px system-ui,sans-serif';ctx.textBaseline='top';
-  ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText(WX.ic+' '+Math.round(WX.grip*100)+' %',gx+9,gy+6);
+  ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText(WX.ic+' '+Math.round(WX.grip*100)+' %',gx+10,gy+6);ctx.font='italic 800 14px '+DFONT;
   if(B.air){ctx.fillStyle='#8fd0ff';ctx.textAlign='right';ctx.fillText(tr('g_air'),gx+gw-10,gy+6);ctx.textAlign='left';}
   else if(dang){ctx.fillStyle='#ff6a5a';ctx.textAlign='right';ctx.fillText(tr('g_wheelie'),gx+gw-10,gy+6);ctx.textAlign='left';}
   else if(slp){ctx.fillStyle='#ffb020';ctx.textAlign='right';ctx.fillText(tr('g_slip'),gx+gw-10,gy+6);ctx.textAlign='left';}
@@ -988,14 +997,14 @@ function drawCtrl(){
     ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(x,y+70);ctx.lineTo(x,y-100);ctx.stroke();
     if(inp.thr>0){ctx.strokeStyle='rgba(80,220,120,.9)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-100*inp.thr);ctx.stroke();}
     if(inp.brk>0){ctx.strokeStyle='rgba(255,80,60,.9)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+70*inp.brk);ctx.stroke();}
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,Math.max(y-100,Math.min(y+70,leftP.y)),16,0,7);ctx.fill();}
-  else{const x=60+SAFE.l,y=Ht-90-SAFE.b;ctx.fillStyle='rgba(20,30,25,.35)';ctx.beginPath();ctx.arc(x,y,32,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tr('c_thr'),x,y-6);ctx.font='11px system-ui';ctx.fillText(tr('c_brake'),x,y+9);ctx.textAlign='left';}
+    ctx.fillStyle='#fff';ctx.strokeStyle='#e8682a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,Math.max(y-100,Math.min(y+70,leftP.y)),16,0,7);ctx.fill();ctx.stroke();}
+  else{const x=60+SAFE.l,y=Ht-90-SAFE.b;panel(x-40,y-28,80,56,.5);ctx.fillStyle='#fff';ctx.font='italic 800 15px '+DFONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tr('c_thr'),x+2,y-7);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='11px system-ui';ctx.fillText(tr('c_brake'),x,y+9);ctx.textAlign='left';}
   if(rightP){const x=rightP.sx,y=rightP.sy;
     const gr=ctx.createLinearGradient(0,y,0,y+100);gr.addColorStop(0,'rgba(255,180,40,.55)');gr.addColorStop(.5,'rgba(255,255,255,.3)');gr.addColorStop(1,'rgba(255,80,60,.6)');
     ctx.strokeStyle=gr;ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+100);ctx.stroke();
     ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-70,y+50);ctx.lineTo(x+70,y+50);ctx.stroke();
-    ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(x-inp.lr*70,y+(1-inp.fb)*50,20,0,7);ctx.fill();}
-  else{const x=Wd-70-SAFE.l,y=Ht-90-SAFE.b;ctx.fillStyle='rgba(20,30,25,.3)';ctx.beginPath();ctx.arc(x,y,34,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tr('c_pos'),x,y);ctx.font='11px system-ui';ctx.fillText(tr('c_fwd'),x,y-23);ctx.fillText(tr('c_back'),x,y+23);ctx.textAlign='left';}
+    ctx.fillStyle='rgba(255,255,255,.92)';ctx.strokeStyle='#e8682a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-inp.lr*70,y+(1-inp.fb)*50,20,0,7);ctx.fill();ctx.stroke();}
+  else{const x=Wd-70-SAFE.l,y=Ht-90-SAFE.b;panel(x-40,y-36,80,72,.5);ctx.fillStyle='#fff';ctx.font='italic 800 15px '+DFONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tr('c_pos'),x+2,y);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='11px system-ui';ctx.fillText('▲ '+tr('c_fwd'),x+2,y-22);ctx.fillText('▼ '+tr('c_back'),x+2,y+22);ctx.textAlign='left';}
 }
 
 /* ================= valikot ================= */
