@@ -6,7 +6,7 @@ Aja moottoripyörällä suoraan ylös jyrkkää rinnettä niin pitkälle kuin p�
 
 Ride a motorcycle straight up a steep slope as far as you can. The game follows the format of real hill climb events: your result is the distance ridden along the slope, each race has three attempts and the best one counts.
 
-▶ **Pelaa / Play:** `https://<käyttäjänimi>.github.io/<repo>/`
+▶ **Pelaa / Play:** [heikkihe.github.io/Vuorenvaltias](https://heikkihe.github.io/Vuorenvaltias/)
 
 ---
 
